@@ -7,6 +7,8 @@
 # sent, then update version/date-released here and write the minted version DOI back
 # into the tree (see README, "Citing & archiving"). A release cannot carry the DOI it
 # causes, so the DOI recorded here is read back from Zenodo after the tag is pushed.
+# Expect this file to name version 1.3.0 against the v1.2.0 DOI until that write-back
+# commit lands; the lag is the procedure, not a stale field.
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Uganda Climate Intelligence Framework (UCIF)"
@@ -26,7 +28,12 @@ abstract: >-
   independent verification stages that re-derive the reported intervals from the
   released matrices, the fetched physical layers behind the enriched panel and
   its stratified 240-cell re-run, and a release gate that runs 367 assertions
-  and ends the pipeline. Every reported number is
+  and ends the pipeline. Version 1.3 retired the skill-gap claims the enriched
+  panel had already contradicted, so the architecture figure, the shipped
+  nowcast note and the article now agree that coupling soil moisture, discharge,
+  district exposure and impact data was scored and raised no hazard into a
+  usable alert, and it grew the gate to 377 assertions over figures, tables,
+  prose, packaging and the LaTeX source. Every reported number is
   computed by the pipeline. The article text is not part of the deposit.
 authors:
   - family-names: Masaba
@@ -47,5 +54,5 @@ keywords:
   - NASA POWER
   - Meteostat
   - reproducible research
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-11-30"
