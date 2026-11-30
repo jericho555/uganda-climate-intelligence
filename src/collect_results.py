@@ -13,9 +13,18 @@ import config as C
 from config import DATA, RESULTS
 
 
-def event_recall_leadtime():
-    df = pd.read_csv(DATA / "full_ensemble.csv", parse_dates=["date"])
-    reg = pd.read_csv(DATA / "disaster_register.csv", parse_dates=["start", "end"])
+def event_recall_leadtime(df=None, reg=None):
+    """Per-event exposure against the register. ``detected`` means at least one
+    persisted anomaly flag falls inside the event's region-window.
+
+    ``df``/``reg`` are optional so that ``src/register_scope_check.py`` can score a
+    variant register through THIS definition instead of maintaining a copy that can
+    drift away from the one that produced the published table.
+    """
+    if df is None:
+        df = pd.read_csv(DATA / "full_ensemble.csv", parse_dates=["date"])
+    if reg is None:
+        reg = pd.read_csv(DATA / "disaster_register.csv", parse_dates=["start", "end"])
     rows = []
     for _, e in reg.iterrows():
         regs = set(e.regions.split(";"))

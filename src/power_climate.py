@@ -10,9 +10,9 @@ Products
 1. Reliability check: POWER vs Meteostat in-situ monthly tavg over their overlap
    (1988-1989), nearest co-located point -> Pearson r. Establishes POWER is a
    trustworthy gap-fill before we use it.
-2. Continuous spliced temperature series 1988-2023 (POWER 1988-2007 + ERA5
-   2008-2023), anomalies vs 1991-2020 base, Mann-Kendall tau + Sen slope per
-   district and national mean -> warming trend over a now-continuous 36-yr record.
+2. Continuous spliced temperature series 1988-2025 (POWER 1988-2007 + ERA5
+   2008-2025), anomalies vs 1991-2020 base, Mann-Kendall tau + Sen slope per
+   district and national mean -> warming trend over a now-continuous 38-yr record.
 3. Tier-1 variable trends over the dark period (POWER only, 1988-2007):
    relative humidity and surface shortwave -> is the atmosphere drying?
 
@@ -47,7 +47,12 @@ def monthly_mean(df, col, datecol="date", loc_col="location"):
 
 
 def power_reliability(power, met):
-    """Pearson r between POWER T2M and Meteostat in-situ tavg, 1988-1989 overlap."""
+    """Pearson r between POWER T2M and Meteostat in-situ tavg over the months
+    the two records actually share. The window is not assumed: POWER starts in
+    1988, but only the Entebbe station has a record reaching back into it, and
+    its usable monthly overlap begins in 1994. The joined span is therefore
+    written into the artefact next to n_months, so the manuscript dates the
+    validation from the same computation instead of from a comment."""
     out = {}
     locs = {name: (lat, lon) for (_r, name, lat, lon, _e) in C.LOCATIONS}
     met = met.copy()
@@ -74,6 +79,7 @@ def power_reliability(power, met):
         j = pd.concat([st.rename("station"), pw.rename("power")], axis=1).dropna()
         if len(j) > 12 and j.std().all() > 0:
             out[f"{name}~{near}"] = dict(n_months=int(len(j)),
+                span=f"{j.index.min().date()}..{j.index.max().date()}",
                 r=round(float(np.corrcoef(j.station, j.power)[0, 1]), 3),
                 bias=round(float((j.power - j.station).mean()), 2))
     return out
@@ -115,10 +121,11 @@ def main():
     era5 = pd.read_csv(DATA / "era5_daily.csv", parse_dates=["date"])
     met = pd.read_csv(DATA / "meteostat_daily.csv", parse_dates=["date"])
 
-    print("== POWER reliability vs Meteostat (1988-89 overlap) ==")
+    print("== POWER reliability vs Meteostat (measured overlap) ==")
     rel = power_reliability(power, met)
     for k, v in rel.items():
-        print(f"  {k:24s} r={v['r']:+.3f}  n={v['n_months']}  bias={v['bias']:+.2f}C")
+        print(f"  {k:24s} r={v['r']:+.3f}  n={v['n_months']}  "
+              f"{v['span']}  bias={v['bias']:+.2f}C")
 
     # continuous spliced temperature
     comb = spliced_temp(power, era5)
@@ -127,7 +134,7 @@ def main():
 
     temp_rows = district_trends(comb, "t2m", "POWER+ERA5")
     # segment-wise temperature trends (avoid cross-product splice artefacts):
-    #   POWER-only 1988-2007 and ERA5-only 2008-2023
+    #   POWER-only 1988-2007 and ERA5-only 2008-2025
     tp = monthly_mean(power, "t2m_c").rename("t").reset_index()
     te = monthly_mean(era5, "temperature_2m_mean").rename("t").reset_index()
     temp_power = district_trends(tp, "t2m", "POWER")
@@ -148,6 +155,14 @@ def main():
         w = [r for r in rows if r["p_value"] < 0.05 and r["tau"] > 0]
         c = [r for r in rows if r["p_value"] < 0.05 and r["tau"] < 0]
         return len(w), len(c), (round(float(np.mean([r["tau"] for r in rows])), 3) if rows else None)
+    def _seg_span(rows):
+        """Year span actually covered by a block of district trend rows."""
+        ys = [r["span"] for r in rows if r.get("span")]
+        if not ys:
+            return None
+        lo = min(s.split("..")[0][:4] for s in ys)
+        hi = max(s.split("..")[1][:4] for s in ys)
+        return f"{lo}-{hi}"
     pw_w, pw_c, pw_mt = _sig(temp_power)
     e5_w, e5_c, e5_mt = _sig(temp_era5)
     warm = [r for r in temp_rows if r["p_value"] < 0.05 and r["tau"] > 0]
@@ -165,9 +180,9 @@ def main():
         "districts_warming_sig": len(warm),
         "districts_temp_tested": len(temp_rows),
         "temp_power_segment": {"n_warm_sig": pw_w, "n_cool_sig": pw_c, "mean_tau": pw_mt,
-                               "span": "1988-2007"},
+                               "n_tested": len(temp_power), "span": _seg_span(temp_power)},
         "temp_era5_segment": {"n_warm_sig": e5_w, "n_cool_sig": e5_c, "mean_tau": e5_mt,
-                              "span": "2008-2023"},
+                              "n_tested": len(temp_era5), "span": _seg_span(temp_era5)},
         "districts_humidity_drying_sig": len(drying),
         "districts_humidity_tested": len(rh_rows),
         "rh_mean_tau": round(float(np.mean([r["tau"] for r in rh_rows])), 3) if rh_rows else None,
@@ -181,7 +196,7 @@ def main():
     print(f"  districts warming (sig): {len(warm)}/{len(temp_rows)}")
     print(f"\n== Segment-wise temperature trends (avoid splice artefact) ==")
     print(f"  POWER 1988-2007: warm sig {pw_w}/{len(temp_power)}  mean tau={pw_mt}")
-    print(f"  ERA5  2008-2023: warm sig {e5_w}/{len(temp_era5)}  mean tau={e5_mt}")
+    print(f"  ERA5  2008-2025: warm sig {e5_w}/{len(temp_era5)}  mean tau={e5_mt}")
     print(f"\n== Dark-period (1988-2007) Tier-1 trends ==")
     print(f"  humidity: drying sig {len(drying)}/{len(rh_rows)}  mean tau={summary['rh_mean_tau']}")
     print(f"  shortwave: mean tau={summary['sw_mean_tau']}")

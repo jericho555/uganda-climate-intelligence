@@ -4,7 +4,7 @@ Adds the long observational record (Meteostat, 1926-2026) as an independent
 complement to the ERA5 detection substrate:
   * Mann-Kendall / Sen's slope trends per station on tavg/tmax/tmin/precip,
     over up to ~91 years of monthly data (far more statistical power than the
-    16-year ERA5 window).
+    18-year ERA5 window).
   * Cross-validation of ERA5 against in-situ stations over their overlap,
     directly addressing the "no station cross-check" limitation.
 
@@ -104,6 +104,12 @@ def crossval(met):
 
 def main():
     met = pd.read_csv(DATA / "meteostat_daily.csv", parse_dates=["date"])
+    # The station id column is mixed-type (numeric ids plus one alphanumeric
+    # station), so pandas can hand back the same id as both int and str. Left
+    # alone, one station is counted twice and its record is split into two
+    # pseudo-stations, which inflates n_stations_daily and silently adds a
+    # spurious segment-wise trend test. Normalise before any grouping.
+    met["station"] = met["station"].astype(str).str.strip().str.strip("'\"")
     tr = trends(met)
     tr.to_csv(RESULTS / "tables/meteostat_trends.csv", index=False)
     cv = crossval(met)

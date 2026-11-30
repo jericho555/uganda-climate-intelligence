@@ -78,13 +78,13 @@ The two choropleths (Spatial Hotspots, Risk Nowcast) are drawn with `pydeck`
   survive Benjamini-Hochberg control from `random_null.json`. An earlier
   revision hard-coded "24 detectors" / "chi2(23)" and went stale the moment two
   detectors were added; `src/verify_release.py` now refuses those literals.
-- The benchmark tab marks the **size-matched random-flag null (F1 = 0.069,
-  Monte-Carlo band 0.059-0.079)** and the **base rate (0.1115)** on every
+- The benchmark tab marks the **size-matched random-flag null (F1 = 0.0716,
+  Monte-Carlo band 0.064-0.080)** and the **base rate (0.1256)** on every
   relevant chart. Both are read from `results/random_null.json`, written by
   `src/random_null.py`; nothing else is typed in by hand. Against that reference the
-  two torch sequence autoencoders (LSTM-AE, Transformer-AE) roughly double the
-  alert-level F1, six of the twenty-four non-sequence detectors stay above it at
-  BH q<0.05 by at most 1.22x, and every detector ranks at chance on ROC-AUC —
+  two torch sequence autoencoders (LSTM-AE, Transformer-AE) lift the alert-level F1
+  by roughly two-thirds, three of the 24 non-sequence detectors stay above it at
+  BH q<0.05 by at most 1.20x, and every detector ranks at chance on ROC-AUC —
   including the two added at revision (LoOP, Temporal IF), which the tab labels
   as `temporal (lag-window)` and `cross-sectional` respectively.
 - The Risk Nowcast tab reports the **measured** forward skill against the

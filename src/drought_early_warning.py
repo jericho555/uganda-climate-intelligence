@@ -8,9 +8,10 @@ into an early-warning tier (Normal / Watch / Warning / Alert) based on:
   3. Decline run (consecutive months of SPI decline)
 
 Design choices (honest evaluation):
-  * District-scale SPI-3 and SPI-6 only. SPI-12 is infeasible on the 16-year
-    ERA5 window (needs 12-month accumulations -> only ~4 usable years, gamma
-    fits become unstable). Century SPI-12 exists only at 4 Meteostat stations.
+  * District-scale SPI-3 and SPI-6 only. SPI-12 is infeasible on the 18-year
+    ERA5 window: a 12-month accumulation spends a year of spin-up and leaves too
+    few independent values per calendar month for a stable gamma fit.
+    Century SPI-12 exists only at the Meteostat stations (see spi_meteostat.csv).
   * Validation against the disaster register reports hit/false-alarm counts,
     not assumed skill. If the system does not flag documented droughts, we say so.
   * Every number is computed from results/tables/spei_era5.csv; nothing is
@@ -224,9 +225,15 @@ def main():
     # Validation against register
     register = pd.read_csv(DATA / "disaster_register.csv")
     validation = validate_against_register(ew, register)
-    
+
+    # Record length and event sample are stated from the data, not as literals that
+    # go stale each time the reanalysis window is extended.
+    first_month = pd.to_datetime(ew["month"].min())
+    span_years = int(latest_month.year - first_month.year + 1)
+
     summary = {
         "as_of_month": str(latest_month.date()),
+        "record_span": [str(first_month.date()), str(latest_month.date())],
         "status_counts": status_counts,
         "districts_flagged_declining_3mo": districts_flagged,
         "validation_vs_register": validation,
@@ -235,9 +242,10 @@ def main():
                 "Watch (mild drought or deteriorating), Warning (moderate+ drought or "
                 "3+ month decline), Alert (severe/extreme drought sustained).",
         "limitations": [
-            "District SPI-12 infeasible on 16-year ERA5 window; only SPI-3/SPI-6 computed",
+            f"District SPI-12 infeasible on the {span_years}-year ERA5 window; only SPI-3/SPI-6 computed",
             "SPI nowcast is a condition indicator, not a probabilistic forecast",
-            "Validation uses documented drought events; small sample (4 droughts) limits statistical power",
+            "Validation uses documented drought events; small sample "
+            f"({validation['n_drought_events']} droughts) limits statistical power",
         ],
     }
     (RESULTS / "drought_ew_summary.json").write_text(

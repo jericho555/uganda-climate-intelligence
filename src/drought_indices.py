@@ -8,9 +8,9 @@ et al. (2010).
 Design choices (all justified by what the data can honestly support):
   * SPI is computed on the LONG Meteostat precipitation record (~1926-2026,
     ~100 years) so the per-calendar-month gamma fits have enough samples to be
-    statistically defensible. ERA5 is only 16 years -- too thin for SPI-12.
+    statistically defensible. ERA5 is only 18 years -- too thin for SPI-12.
   * SPEI needs a PET; only ERA5 carries FAO-56 ET0, so SPEI is computed on the
-    16-year ERA5 window and explicitly labelled as a short-record index. Its
+    18-year ERA5 window and explicitly labelled as a short-record index. Its
     water balance can be negative, so we fit a Pearson III (generalised
     gamma) per calendar month, a recognised alternative for the difference
     series, rather than the zero-inflated gamma used for SPI.
@@ -32,6 +32,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as C
 from config import DATA, RESULTS
 from scipy import stats
+
+# The reduced probability is clipped before it enters the normal quantile, so
+# the index cannot exceed the corresponding quantile in magnitude. That bound is
+# a property of the transform, not of the climate: any cell pinned at +-INDEX_BOUND
+# is saturated, and "record driest"-type language about such a value is invalid.
+# The bound is reported alongside the indices so the manuscript can say so.
+PE_CLIP = 1e-6
+INDEX_BOUND = float(stats.norm.ppf(1.0 - PE_CLIP))
+
+
+def _saturation(series):
+    """How much of an index series sits on the +-clip bound.
+
+    The published series are rounded to 3 decimals, so a saturated cell reads
+    back as 4.753 rather than the exact quantile; the tolerance is half that
+    stored precision and is still orders of magnitude tighter than the gap to
+    the next distinct value.
+    """
+    s = np.asarray(pd.Series(series).dropna(), float)
+    if not len(s):
+        return {"n": 0, "at_bound": 0, "share": 0.0}
+    hit = int(np.sum(np.abs(s) >= INDEX_BOUND - 5e-4))
+    return {"n": int(len(s)), "at_bound": hit, "share": round(hit / len(s), 4)}
 
 
 def _spi_from_accum(accum, month, periods):
@@ -65,7 +88,7 @@ def _spi_from_accum(accum, month, periods):
                 continue
             G = stats.gamma.cdf(sel.values, shape, loc, scale)
             Pe = q + (1.0 - q) * G                    # reduced probability
-            Pe = np.clip(Pe, 1e-6, 1 - 1e-6)
+            Pe = np.clip(Pe, PE_CLIP, 1.0 - PE_CLIP)
             spi.loc[sel.index] = stats.norm.ppf(Pe)
         out[k] = spi.reindex(accum.index)
     return out
@@ -131,14 +154,14 @@ def _spei_from_balance(bal, month, periods):
             if not np.isfinite([skew, loc, scale]).all() or scale <= 0:
                 continue
             Pe = stats.pearson3.cdf(sel.values, skew, loc, scale)
-            Pe = np.clip(Pe, 1e-6, 1 - 1e-6)
+            Pe = np.clip(Pe, PE_CLIP, 1.0 - PE_CLIP)
             val.loc[sel.index] = stats.norm.ppf(Pe)
         out[k] = val.reindex(bal.index)
     return out
 
 
 def era5_spi_spei(era):
-    """SPI and SPEI on ERA5 (16 yr) for the register/impact window."""
+    """SPI and SPEI on the ERA5 panel for the register/impact window."""
     frames = []
     for loc, g in era.groupby("location"):
         g = g.copy()
@@ -247,11 +270,20 @@ def main():
         "spei_locations": int(es.location.nunique()),
         "spei_months": int(len(es)),
         "index_validation": stats_check,
+        "index_saturation": {
+            "clip": PE_CLIP,
+            "bound": round(INDEX_BOUND, 3),
+            "meteostat": {c: _saturation(spi[c]) for c in ["SPI1", "SPI3", "SPI6", "SPI12"]},
+            "era5": {c: _saturation(es[c]) for c in ["SPI3", "SPI6", "SPEI3", "SPEI6"]},
+        },
         "worst_century_droughts": spi.dropna(subset=["SPI12"]).nsmallest(8, "SPI12")
             [["name", "month", "SPI12"]].assign(month=lambda d: pd.to_datetime(d.month).dt.strftime("%Y-%m")).to_dict("records"),
         "decade_drought_trend": dd.to_dict("records"),
         "register_droughts_checked": len(event_check),
         "register_droughts_with_spei_le_minus1": len(wet),
+        "register_drought_criterion": "min SPEI3 <= -1 or min SPI6 <= -1 inside the register region-window",
+        "register_droughts_matched": [ev["event"] for ev in wet],
+        "register_droughts_missed": [ev["event"] for ev in event_check if ev not in wet],
         "register_drought_spei": event_check,
     }
     (RESULTS / "drought_summary.json").write_text(json.dumps(summary, indent=2, default=str))
@@ -261,6 +293,11 @@ def main():
     print("\nindex validation (want mean~0, sd~1):")
     for k, v in stats_check.items():
         print(f"  {k:20s} n={v['n']:5d} mean={v['mean']} sd={v['sd']} min={v['min']} max={v['max']}")
+    sat = summary["index_saturation"]
+    print(f"\nindex saturation (transform bound +-{sat['bound']}):")
+    for tag, block in (("meteostat", sat["meteostat"]), ("era5", sat["era5"])):
+        for c, v in block.items():
+            print(f"  {tag:9s} {c:6s} n={v['n']:5d} at bound={v['at_bound']:4d} ({v['share']*100:.2f}%)")
     print("\ndecade drought frequency (SPI6 < -1):")
     print(dd.to_string(index=False))
     print("\nworst century droughts (SPI12):")
@@ -270,7 +307,9 @@ def main():
     for ev in event_check:
         print(f"  {ev['event']:8s} {ev['regions']:16s} {ev['window']}  "
               f"minSPEI3={ev['min_SPEI3']} minSPEI6={ev['min_SPEI6']} minSPI6={ev['min_SPI6']}")
-    print(f"  -> {len(wet)}/{len(event_check)} documented droughts show SPEI3 or SPI6 <= -1")
+    print(f"  -> {len(wet)}/{len(event_check)} documented droughts show SPEI3 or SPI6 <= -1"
+          f"  [matched {', '.join(summary['register_droughts_matched'])};"
+          f" missed {', '.join(summary['register_droughts_missed']) or 'none'}]")
 
 
 if __name__ == "__main__":

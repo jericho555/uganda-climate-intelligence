@@ -61,7 +61,10 @@ def main():
     pre = {k: {yy: v for yy, v in d.items() if 1961 <= yy <= 1989}
            for k, d in m_nat.items()}
     e_nat = national_seasonal(es, ["SPI3", "SPEI3"], seasons)
-    mod = {k: {yy: v for yy, v in d.items() if 2008 <= yy <= 2023}
+    # no upper cap: the ERA5 panel and the coffee series both run to 2024, and
+    # the cereal linkage (ag_linkage.py) uses the same span so that the two
+    # crops are compared on a common footing.
+    mod = {k: {yy: v for yy, v in d.items() if yy >= 2008}
            for k, d in e_nat.items()}
 
     results = {
@@ -122,10 +125,17 @@ def main():
     print(f"coffee production trend: +{results['prod_trend_pct_per_year']}%/yr "
           f"({results['prod_years'][0]}-{results['prod_years'][1]}), "
           f"range {results['prod_range_t']} t")
-    print("\nMETEOSTAT century (1961-89):")
+    def _span(block):
+        ys = [v["years"] for v in block.values() if v.get("years")]
+        if not ys:
+            return "n/a"
+        return (f"{min(int(s.split('-')[0]) for s in ys)}-"
+                f"{max(int(s.split('-')[1]) for s in ys)}")
+
+    print("\nMETEOSTAT century (" + _span(results["meteostat_century_linkage"]) + "):")
     for k, v in results["meteostat_century_linkage"].items():
         print("  ", k, v)
-    print("\nERA5 modern (2008-23):")
+    print("\nERA5 modern (" + _span(results["era5_modern_linkage"]) + "):")
     for k, v in results["era5_modern_linkage"].items():
         print("  ", k, v)
     print("\ndocumented droughts vs coffee anomaly:")

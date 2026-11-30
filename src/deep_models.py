@@ -1,3 +1,4 @@
+
 """Deep + temporal anomaly detectors for the benchmark.
 
 History: torch / TensorFlow / Prophet initially could not be installed in the
@@ -233,6 +234,7 @@ def temporal_if_scores(tr, te, feats, window=14, max_train_windows=8000, seed=No
     sd = tr[feats].std().values + 1e-9
     idxpos = pd.Series(np.arange(len(te)), index=te.index)
     tr_w, te_w, te_pos = [], [], []
+    n_flat = window * len(feats)
     for loc in te.location.unique():
         trL = tr[tr.location == loc].sort_values("date")
         teL = te[te.location == loc].sort_values("date")
@@ -241,12 +243,12 @@ def temporal_if_scores(tr, te, feats, window=14, max_train_windows=8000, seed=No
                           nan=0.0, posinf=0.0, neginf=0.0)
         wins = _build_windows(A, window)                 # (T, window, F)
         is_te = comb.index.isin(teL.index)
-        te_w.append(wins[is_te].reshape(int(is_te.sum()), -1))
+        te_w.append(wins[is_te].reshape(int(is_te.sum()), n_flat))
         te_pos.append(idxpos.loc[comb.index[is_te]].values)
         trw = wins[~is_te]
         if len(trw) > max_train_windows:
             trw = trw[::int(np.ceil(len(trw) / max_train_windows))]
-        tr_w.append(trw.reshape(len(trw), -1))
+        tr_w.append(trw.reshape(len(trw), n_flat))
     Xtr = np.concatenate(tr_w, axis=0)
     if len(Xtr) > max_train_windows:
         rng = np.random.default_rng(seed)

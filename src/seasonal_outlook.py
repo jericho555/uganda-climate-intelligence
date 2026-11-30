@@ -5,17 +5,19 @@ climatology, classify as above/near/below normal, and integrate with drought EW
 status to produce an escalated risk tier.
 
 Method:
-  1. Build ERA5 climatology: district x calendar-month precipitation normals
+  1. Build ERA5 climatology: district x calendar-month precipitation normals,
+     averaged over years (not summed) from complete months only
   2. Downscale: express forecast as % anomaly vs climatology
-  3. Classify: tercile-based (below normal < 33rd pct, near normal 33-67, above > 67)
+  3. Classify: fixed thresholds (below normal < -10%, near normal -10 to +10%,
+     above normal > +10%)
   4. Integrate: if forecast is "below normal" AND drought EW status is Watch/Warning,
      escalate one tier (bounded by Alert)
   5. Honest reporting: if seasonal forecast data is unavailable, report "outlook
      unavailable" rather than fabricating skill.
 
 Outputs:
-  results/tables/seasonal_outlook.csv         district x {forecast_class, escalated_status}
-  results/seasonal_outlook_summary.json       tercile counts, integration stats, limitations
+  results/tables/seasonal_outlook.csv         district-month x {forecast_class, escalated_status}
+  results/seasonal_outlook_summary.json       class counts, integration stats, limitations
 """
 import sys
 import json
@@ -37,11 +39,18 @@ def build_climatology(era5_df):
     """
     era = era5_df.copy()
     era["date"] = pd.to_datetime(era["date"])
+    era["year"] = era["date"].dt.year
     era["month"] = era["date"].dt.month
-    
-    # Monthly precipitation sum per district
-    monthly = era.groupby(["location", "month"])["precipitation_sum"].sum().reset_index()
-    clim = monthly.groupby(["location", "month"])["precipitation_sum"].mean().reset_index()
+
+    # Monthly precipitation total per district x year, then averaged over years.
+    # Aggregating straight to (location, month) would sum across the whole panel
+    # and return an 18-year total as the "normal", forcing every anomaly_pct to
+    # about -99%; the year level is what makes this a mean monthly normal.
+    monthly = era.groupby(["location", "year", "month"]).agg(
+        precip_month_mm=("precipitation_sum", "sum"),
+        n_days=("date", "count")).reset_index()
+    monthly = monthly[monthly["n_days"] >= 28]  # drop truncated panel-edge months
+    clim = monthly.groupby(["location", "month"])["precip_month_mm"].mean().reset_index()
     clim.columns = ["location", "month", "precip_normal_mm"]
     return clim
 
@@ -49,13 +58,18 @@ def build_climatology(era5_df):
 def downscale_forecast(forecast_df, clim_df):
     """Express forecast as % anomaly vs climatology.
     
-    Returns: DataFrame with columns [location, month, forecast_precip_mm, precip_normal_mm, anomaly_pct]
+    Returns: DataFrame with columns [location, month, month_num, forecast_precip_mm,
+    precip_normal_mm, anomaly_pct]. ``month`` stays the ISO forecast period (YYYY-MM)
+    that the tables, figures and dashboard sort on and ``month_num`` is the calendar
+    month used to join the climatology: overwriting the period with a bare calendar
+    month would make the "latest" forecast December instead of the following May.
     """
     fc = forecast_df.copy()
-    fc["month"] = pd.to_datetime(fc["month"]).dt.month
+    fc["month_num"] = pd.to_datetime(fc["month"], format="%Y-%m").dt.month
     
-    # Merge with climatology
-    merged = fc.merge(clim_df, on=["location", "month"], how="left")
+    # Merge with climatology on the calendar month
+    merged = fc.merge(clim_df.rename(columns={"month": "month_num"}),
+                      on=["location", "month_num"], how="left")
     
     # Compute anomaly %
     merged["anomaly_pct"] = 100.0 * (merged["forecast_precip_mm"] - merged["precip_normal_mm"]) / merged["precip_normal_mm"]
@@ -65,10 +79,12 @@ def downscale_forecast(forecast_df, clim_df):
 
 
 def classify_outlook(anomaly_pct):
-    """Classify forecast as below/near/above normal using terciles.
-    
-    Simple tercile-based classification: below < -10%, near -10 to +10, above > +10.
-    (In a full implementation, terciles would be derived from historical forecast distribution.)
+    """Classify forecast as below/near/above normal.
+
+    Fixed thresholds: below < -10%, near -10 to +10, above > +10. These are not
+    distributional terciles: a tercile classification would need the historical
+    forecast distribution for each district-month, which the single seven-month
+    SEAS5 retrieval available here cannot supply.
     """
     if pd.isna(anomaly_pct):
         return "unknown"
@@ -83,7 +99,10 @@ def classify_outlook(anomaly_pct):
 def integrate_with_drought_ew(outlook_df, ew_df):
     """Escalate drought EW status if forecast is below normal AND status is Watch/Warning.
     
-    Returns: DataFrame with escalated_status column.
+    Returns: (DataFrame with escalated_status column, EW snapshot month). The snapshot
+    is the most recent month the reanalysis-anchored EW layer can score, which is
+    earlier than the first forecast month whenever the ERA5 archive lags the seasonal
+    API; callers report that gap rather than hiding it.
     """
     # Get latest month EW status
     latest_month = ew_df["month"].max()
@@ -105,7 +124,7 @@ def integrate_with_drought_ew(outlook_df, ew_df):
         return row["status"]
     
     merged["escalated_status"] = merged.apply(escalate, axis=1)
-    return merged
+    return merged, latest_month
 
 
 def main():
@@ -159,7 +178,7 @@ def main():
     downscaled["forecast_class"] = downscaled["anomaly_pct"].apply(classify_outlook)
     
     # Integrate with drought EW
-    integrated = integrate_with_drought_ew(downscaled, ew_df)
+    integrated, ew_month = integrate_with_drought_ew(downscaled, ew_df)
     
     # Save output
     integrated.to_csv(RESULTS / "tables/seasonal_outlook.csv", index=False)
@@ -168,11 +187,15 @@ def main():
     class_counts = integrated["forecast_class"].value_counts().to_dict()
     escalated_counts = integrated["escalated_status"].value_counts().to_dict()
     n_escalated = len(integrated[integrated["escalated_status"] != integrated["status"]])
+    window = [str(integrated["month"].min()), str(integrated["month"].max())]
+    ew_month = pd.Timestamp(ew_month).strftime("%Y-%m")
     
     summary = {
         "available": True,
         "n_districts": len(C.LOCATIONS),
         "n_months_forecast": integrated["month"].nunique(),
+        "forecast_window": window,
+        "ew_status_month": ew_month,
         "forecast_class_counts": class_counts,
         "escalated_status_counts": escalated_counts,
         "n_districts_escalated": n_escalated,
@@ -182,8 +205,11 @@ def main():
         "limitations": [
             "Seasonal forecast skill over East Africa is modest (precipitation particularly)",
             "Statistical downscaling assumes forecast bias is stationary",
-            "Tercile classification uses fixed thresholds (+/-10%) rather than historical distribution",
+            "Classification uses fixed thresholds (+/-10%) rather than historical distribution",
             "Escalation rule is heuristic; not validated against historical outcomes",
+            f"The EW tier is the {ew_month} reanalysis snapshot while the forecast "
+            f"starts {window[0]}, so the integration combines the latest observable "
+            "drought condition with a later window rather than a contemporaneous one",
         ],
     }
     (RESULTS / "seasonal_outlook_summary.json").write_text(json.dumps(summary, indent=2, default=str))

@@ -82,8 +82,19 @@ def fig_coffee():
              for k in order]
     y = np.arange(len(order))
     h = 0.36
-    ax1.barh(y + h/2, cent, height=h, color="#4c72b0", label="Meteostat century (1961-86)")
-    ax1.barh(y - h/2, mod, height=h, color="#c44e52", label="ERA5 modern (2008-23)")
+
+    def _span(block):
+        """Year span actually covered by a linkage block, read from the JSON."""
+        ys = [v["years"] for v in block.values() if v.get("years")]
+        if not ys:
+            return "n/a"
+        return (f"{min(int(s.split('-')[0]) for s in ys)}-"
+                f"{max(int(s.split('-')[1]) for s in ys)}")
+
+    ax1.barh(y + h/2, cent, height=h, color="#4c72b0",
+             label=f"Meteostat century ({_span(res['meteostat_century_linkage'])})")
+    ax1.barh(y - h/2, mod, height=h, color="#c44e52",
+             label=f"ERA5 modern ({_span(res['era5_modern_linkage'])})")
     for i, (c, m, p) in enumerate(zip(cent, mod, mod_p)):
         if np.isfinite(m):
             ax1.annotate(f"{m:+.2f}" + ("*" if p < 0.05 else ""), (m, i - h/2),

@@ -116,7 +116,8 @@ def skill_check(model, yield_df, spi_by_year):
     """Honest skill check: chronological holdout RMSE vs climatology null.
     
     Returns: dict with holdout_rmse, climatology_rmse, skill_ratio.
-    If skill_ratio > 1, model beats climatology; if < 1, climatology is better.
+    The ratio is an error ratio, so if skill_ratio < 1 the model beats
+    climatology; if > 1 the constant training-mean forecast is better.
     """
     if model.get("verdict") != "model_fitted":
         return {"note": "no model to check"}

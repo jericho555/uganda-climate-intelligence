@@ -175,7 +175,7 @@ def fig_risk_nowcast():
 def fig_intervals():
     """What the conformal carry intervals are worth, measured on held-out years.
 
-    Panel (a) shows the one-month carry itself: every 2019-2023 district-month
+    Panel (a) shows the one-month carry itself: every 2019-2025 district-month
     transition plotted as (this month's score, next month's observed score), with
     the bands the conformal quantiles draw around the persistence point forecast.
     Panel (b) reports the coverage those bands actually achieved, overall and

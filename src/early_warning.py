@@ -162,7 +162,7 @@ def carry_uncertainty(dm):
     The forward tier is produced by carrying the current score into the next week,
     month and season. That rule needs an interval, not just a point: here it is the
     empirical distribution of how far the district-month score actually moved in the
-    16-year record. No model is fitted and nothing is assumed -- if carries are
+    18-year record. No model is fitted and nothing is assumed -- if carries are
     volatile we report a wide envelope.
     """
     deltas, hot = [], []
@@ -230,7 +230,7 @@ def conformal_intervals(dm, alphas=(0.10, 0.20), cal_end=None, ridge_alpha=1.0):
 
     Split conformal (Lei et al. 2018), run chronologically so no future data is
     ever used: transitions whose DESTINATION month falls in or before
-    EVAL_TRAIN_YEARS[1] (2018) are calibration, the rest (2019-2023) are the test
+    EVAL_TRAIN_YEARS[1] (2018) are calibration, the rest (2019-2025) are the test
     block on which coverage is scored. Two point models are carried side by side
     and neither is selected on test data:
       persistence -- next score = this score, i.e. the framework's actual rule;

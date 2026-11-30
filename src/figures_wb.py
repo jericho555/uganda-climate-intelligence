@@ -10,8 +10,11 @@ by hand:
            very years Uganda's disaster register records droughts.
   panel B  the level check: district-mean annual precipitation from ERA5 against
            the Bank's long-term national normal, with the wettest and driest sites
-           of our own 16-site panel drawn as reference lines so the reader can see
-           how unrepresentative a 16-centroid sample is of a whole country.
+           of our own district panel drawn as reference lines so the reader can see
+           how unrepresentative a centroid sample of this size is of a whole
+           country. The site count in that band's legend is read out of
+           wb_climate_check.json, because the panel is not homogeneous: the
+           extended districts contribute only their later complete years.
 
 Output -> figures/ and manuscript/figures/ (config.save_figure), as fig_wb_check.
 """
@@ -94,7 +97,8 @@ def main():
     dry_site, dry_mm = pc["era5_driest_site"]
     wet_site, wet_mm = pc["era5_wettest_site"]
     ax.axhspan(dry_mm, wet_mm, color="#e5e5e5", alpha=0.7, lw=0, zorder=0,
-               label="site-mean range across the 16 districts")
+               label=f"site-mean range across the {pc['era5_sites']} districts "
+                     f"({pc['era5_sites_full_record']} with the full record)")
     ax.axhline(dry_mm, color="#999999", lw=0.9, ls=":")
     ax.axhline(wet_mm, color="#999999", lw=0.9, ls=":")
     ax.text(yrs.min() - 0.4, wet_mm + 120, f"wettest site {wet_site} "

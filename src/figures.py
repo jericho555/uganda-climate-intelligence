@@ -149,7 +149,7 @@ def fig_shap():
     if shap is None or not sample.exists():
         axes[1].axis("off")
         axes[1].text(0.0, 0.5, "local attribution unavailable\n"
-                     "(run _explain_fast.py first)", ha="left", fontsize=9)
+                     "(run explain.py first)", ha="left", fontsize=9)
     else:
         X = pd.read_csv(sample)
         ev = json.loads((RESULTS / "shap_expected_value.json").read_text())

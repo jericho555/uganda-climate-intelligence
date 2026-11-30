@@ -95,16 +95,23 @@ def dry_year_check(wb, reg, ours_min):
     severe_any = wb[wb <= -1.0]
     in_win = wb[(wb.index >= C.EVAL_TRAIN_YEARS[0]) &
                 (wb.index <= C.EVAL_TEST_YEARS[1])]
+    # the Bank's published series ends in 2023, so the cross-check can only speak
+    # to register drought years that fall inside its record; later events (e.g. a
+    # 2024 drought) have no Bank value and are reported separately, not asserted.
+    reg_dry = set(reg[reg.type.str.lower() == "drought"].start.dt.year)
+    bank_years = set(int(y) for y in wb.index)
     return dict(wb_driest5=dry_rows,
                 wb_years_le_minus_1=[int(y) for y in severe_any.index],
                 wb_min_in_evaluation_window=round(float(in_win.min()), 2),
                 wb_argmin_in_evaluation_window=int(in_win.idxmin()),
-                register_drought_years=[int(y) for y in sorted(
-                    set(reg[reg.type.str.lower() == "drought"].start.dt.year))],
+                register_drought_years=[int(y) for y in sorted(reg_dry & bank_years)],
+                register_drought_years_outside_bank_record=sorted(
+                    int(y) for y in reg_dry - bank_years),
                 reading=("the Bank's index is a national annual mean: it can sit "
                          "above the -1 severe-drought threshold in a year the "
                          "register records droughts, because those droughts are "
-                         "seasonal and district-local"))
+                         "seasonal and district-local; the comparison is restricted "
+                         "to register drought years inside the Bank's 1990-2023 record"))
 
 
 def district_year_precip():
@@ -137,12 +144,17 @@ def precip_check(meta):
 
     Only years with a complete daily record for a district are used, so a
     truncated final year cannot deflate the mean. The district spread is
-    reported too: the 16 centroids are not a random sample of Ugandan land, they
-    are the network's own sites, and several sit in the wet lake-region highlands.
+    reported too: the panel's centroids are not a random sample of Ugandan land,
+    they are the network's own sites, and several sit in the wet lake-region
+    highlands. How many sites contribute is written out as its own field because
+    the panel is not homogeneous -- the extended districts reach 360 days only in
+    their later years, so the site count that belongs on the figure has to come
+    from this file rather than from someone remembering it.
     """
     full = district_year_precip()
     by_year = full.groupby("year").mm.mean()
     by_loc = full.groupby("location").mm.mean().sort_values()
+    first_year = full.groupby("location").year.min()
     code = "AG.LND.PRCP.MM"
     entry = meta.get(code, {})
     vals = [v for v in (entry.get("values") or {}).values()]
@@ -154,6 +166,8 @@ def precip_check(meta):
                 wb_source=(entry.get("metadata") or {}).get("source", {}).get("value"),
                 era5_mean_annual_mm=round(float(by_year.mean()), 1),
                 era5_complete_year_loc_rows=int(len(full)),
+                era5_sites=int(by_loc.size),
+                era5_sites_full_record=int((first_year == first_year.min()).sum()),
                 era5_years=[int(by_year.index.min()), int(by_year.index.max())],
                 era5_year_min=round(float(by_year.min()), 1),
                 era5_year_max=round(float(by_year.max()), 1),
@@ -228,7 +242,9 @@ def main():
           f"({d['wb_argmin_in_evaluation_window']})")
     p = res["precip_normal_check"]
     print(f"precip: WB normal {p['wb_normal_mm']} mm vs ERA5 mean "
-          f"{p['era5_mean_annual_mm']} mm = {p['pct_of_normal']}% of normal")
+          f"{p['era5_mean_annual_mm']} mm = {p['pct_of_normal']}% of normal "
+          f"({p['era5_sites']} sites, {p['era5_sites_full_record']} with the "
+          f"full record)")
 
 
 if __name__ == "__main__":

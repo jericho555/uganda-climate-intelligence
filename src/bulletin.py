@@ -20,6 +20,22 @@ import config as C
 from config import DATA, RESULTS, REPORTS
 
 
+def provenance_line():
+    """Build the data-source line from the artefacts instead of a literal.
+
+    A hard-coded reanalysis span or event count is exactly how a bulletin drifts
+    from the pipeline it claims to summarise, so both are read back from the
+    files the pipeline wrote.
+    """
+    dates = pd.to_datetime(pd.read_csv(DATA / "era5_daily.csv", usecols=["date"])["date"])
+    span = f"{dates.min():%Y-%m-%d} to {dates.max():%Y-%m-%d}"
+    n_events = len(pd.read_csv(DATA / "disaster_register.csv"))
+    years = json.loads((RESULTS / "yield_forecast_summary.json").read_text()).get("yield_years", [])
+    yspan = f"{years[0]}-{years[-1]}" if years else "N/A"
+    return (f"*Data sources:* ERA5 reanalysis ({span}), FAOSTAT cereal yields ({yspan}), "
+            f"curated disaster register ({n_events} events)")
+
+
 def section_executive(ew_summary, yield_summary, outlook_summary):
     """Executive summary section."""
     lines = ["## Executive Summary", ""]
@@ -59,7 +75,7 @@ def section_executive(ew_summary, yield_summary, outlook_summary):
                      f"below-normal precipitation.")
         n_escalated = outlook_summary.get("n_districts_escalated", 0)
         if n_escalated:
-            lines.append(f"Seasonal forecast escalated {n_escalated} district(s) to a higher risk tier.")
+            lines.append(f"Seasonal forecast escalated {n_escalated} district-month(s) to a higher risk tier.")
     else:
         lines.append("**Seasonal Outlook:** Unavailable (seasonal forecast data could not be ingested).")
     lines.append("")
@@ -164,6 +180,12 @@ def section_outlook(outlook_summary):
     
     lines.append(f"**Districts:** {outlook_summary.get('n_districts', 0)}")
     lines.append(f"**Forecast months:** {outlook_summary.get('n_months_forecast', 0)}")
+    window = outlook_summary.get("forecast_window")
+    if window:
+        lines.append(f"**Forecast window:** {window[0]} to {window[1]}")
+    ew_month = outlook_summary.get("ew_status_month")
+    if ew_month:
+        lines.append(f"**EW tier snapshot month:** {ew_month}")
     lines.append("")
     
     class_counts = outlook_summary.get("forecast_class_counts", {})
@@ -173,6 +195,8 @@ def section_outlook(outlook_summary):
     lines.append("|-------|-------|")
     for cls in ["below_normal", "near_normal", "above_normal"]:
         lines.append(f"| {cls.replace('_', ' ').title()} | {class_counts.get(cls, 0)} |")
+    if class_counts.get("unknown", 0):
+        lines.append(f"| Unknown | {class_counts['unknown']} |")
     lines.append("")
     
     escalated_counts = outlook_summary.get("escalated_status_counts", {})
@@ -185,7 +209,7 @@ def section_outlook(outlook_summary):
     lines.append("")
     
     n_escalated = outlook_summary.get("n_districts_escalated", 0)
-    lines.append(f"**Districts escalated:** {n_escalated}")
+    lines.append(f"**District-months escalated:** {n_escalated}")
     lines.append("")
     
     lines.append("### Limitations")
@@ -229,8 +253,7 @@ def render_bulletin():
         "",
         f"*Generated:* {now.strftime('%Y-%m-%d %H:%M')}",
         "",
-        f"*Data sources:* ERA5 reanalysis (2008-2023), FAOSTAT cereal yields (1961-2024), "
-        f"curated disaster register (32 events)",
+        provenance_line(),
         "",
         "---",
         "",

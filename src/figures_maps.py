@@ -7,7 +7,7 @@ pipeline; nothing is re-derived, re-thresholded or re-fitted in this file:
   data/region_boundaries.geojson     4 regional outlines, drawn as context
   data/district_lookup.csv           observation point -> district + PCODE
   results/district_coverage.json     areal coverage of the analysed panel
-  results/tables/district_anomaly.csv    16 districts: rate, Gi*, cluster
+  results/tables/district_anomaly.csv    19 districts: rate, Gi*, cluster
   results/tables/temporal_trends.csv     Mann-Kendall tau per district x variable
   results/tables/risk_district_month.csv UCASI district-month nowcast surface
   results/tables/power_trends.csv        POWER 1988-2007 trends, 19 districts
@@ -21,6 +21,7 @@ Districts the pipeline does not observe are rendered as no-data, never as zero.
 import json
 import sys
 import warnings
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -304,8 +305,8 @@ def fig_hotspot_map():
                               % (len(feats) - len(colors)))]
     ax.legend(handles=handles, fontsize=6.2, loc="lower left", ncol=1,
               framealpha=0.92)
-    ax.set_title("Getis--Ord $G_i^*$ classification by district, "
-                 "2008\u20132023\n"
+    ax.set_title(f"Getis--Ord $G_i^*$ classification by district, "
+                 f"{panel_span()[0]}\u2013{panel_span()[1]}\n"
                  "z-values below each site; the national pattern is one hotspot",
                  fontsize=8.5)
     fig.text(0.5, 0.004, "One district, one class. Geometry: OCHA Uganda COD "
@@ -313,6 +314,19 @@ def fig_hotspot_map():
              style="italic")
     fig.tight_layout(rect=(0, 0.028, 1, 1))
     _save(fig, "fig_hotspot_map")
+
+
+# --------------------------------------------------------------------------
+@lru_cache(maxsize=1)
+def panel_span():
+    """First and last year of the detection panel, read from the data.
+
+    Map titles that hard-code a year go stale the moment the reanalysis window
+    is extended, and a figure the manuscript cannot regenerate contradicts the
+    text beside it, so every span label is measured here instead.
+    """
+    d = pd.read_csv(DATA / "full_ensemble.csv", usecols=["date"], dtype=str)["date"]
+    return int(d.min()[:4]), int(d.max()[:4])
 
 
 # --------------------------------------------------------------------------
@@ -349,7 +363,7 @@ def fig_risk_maps():
     cb = fig.colorbar(coll, ax=ax, pad=0.03)
     cb.set_label("flagged district-days (fraction)", fontsize=7)
     cb.ax.tick_params(labelsize=6.5)
-    ax.set_title(f"(a) Detected anomaly rate by district, 2008-2023\n"
+    ax.set_title(f"(a) Detected anomaly rate by district, {panel_span()[0]}-{panel_span()[1]}\n"
                  f"(target 5%; thick edge = $G_i^*$ hotspot)", fontsize=8.5)
 
     # (b) precipitation Mann-Kendall tau; non-significant districts hatched
@@ -367,7 +381,7 @@ def fig_risk_maps():
     cb = fig.colorbar(coll, ax=ax, pad=0.03)
     cb.set_label("Mann-Kendall $\\tau$ (precipitation, monthly)", fontsize=7)
     cb.ax.tick_params(labelsize=6.5)
-    ax.set_title(f"(b) Precipitation trend by district, 2008-2023\n"
+    ax.set_title(f"(b) Precipitation trend by district, {panel_span()[0]}-{panel_span()[1]}\n"
                  f"{int((tr.p_value < 0.05).sum())}/{len(tr)} significant "
                  f"($p<0.05$; hatch = not significant)", fontsize=8.5)
 

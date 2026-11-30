@@ -13,7 +13,8 @@ Method
    and must not be pooled onto one scale):
      * METEOSTAT century SPI-3 (meteorological), station-averaged, 1961-1989
        (the well-covered pre-collapse part of the in-situ record).
-     * ERA5 SPI-3 / SPEI-3 (agricultural), district-averaged, 2008-2023.
+     * ERA5 SPI-3 / SPEI-3 (agricultural), district-averaged, over every panel
+       year the FAOSTAT yield series also covers (2008-2024).
    Uganda is bimodal: main cereals grow in the 'long rains' (Mar-May); we use
    the long-rains seasonal mean and also the combined (Mar-May + Sep-Nov).
 3. Correlate yield anomaly vs seasonal index (Pearson + Spearman + OLS slope),
@@ -99,9 +100,12 @@ def main():
     pre = {k: {yy: v for yy, v in d.items() if 1961 <= yy <= 1989}
            for k, d in m_nat.items()}
 
-    # ERA5 modern SPI-3 / SPEI-3 (2008-2023)
+    # ERA5 modern SPI-3 / SPEI-3: every panel year the yield series also has.
+    # This used to be capped at a literal 2023, which silently dropped the newest
+    # years and left the impact table on a shorter window than the rest of the
+    # paper (the ERA5 panel now runs to 2025 and the FAOSTAT series to 2024).
     e_nat = national_seasonal(es, ["SPI3", "SPEI3"], seasons)
-    mod = {k: {yy: v for yy, v in d.items() if 2008 <= yy <= 2023}
+    mod = {k: {yy: v for yy, v in d.items() if yy >= 2008}
            for k, d in e_nat.items()}
 
     results = {"yield_trend_pct_per_year": round(float(y["yield_trend_pct_yr"].iloc[0]), 2),
@@ -149,7 +153,8 @@ def main():
     print("\nMETEOSTAT century linkage (1961-1989):")
     for k, v in results["meteostat_century_linkage"].items():
         print("  ", k, v)
-    print("\nERA5 modern linkage (2008-2023):")
+    print("\nERA5 modern linkage (%s):"
+          % next((v["years"] for v in results["era5_modern_linkage"].values()), "n/a"))
     for k, v in results["era5_modern_linkage"].items():
         print("  ", k, v)
     print("\ndocumented droughts vs yield anomaly:")

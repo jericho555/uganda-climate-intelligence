@@ -23,19 +23,26 @@ FIG_DPI = 300
 FIG_FOLDERS = (FIGURES, MANUSCRIPT / "figures")
 
 
-def save_figure(fig, name):
+def save_figure(fig, name, tight=True):
     """Write ``fig`` as ``<name>.png`` into every folder that must carry it.
 
     Both copies come from the same Figure object at the same dpi, so the working
     directory and the manuscript bundle cannot drift apart -- a stale copy in
     manuscript/figures/ would otherwise be submitted without anyone noticing.
+
+    ``tight=False`` keeps the canvas exactly the size the figure asked for. The
+    graphical abstract needs that: ``bbox_inches="tight"`` grows the canvas to
+    cover any artist that overflows the axes, so a figure specified at 6.5 in can
+    leave a wider file whose text is then scaled down further than the venue's
+    "readable at 13 cm" rule assumes.
     """
     import matplotlib.pyplot as plt
     written = []
     for folder in FIG_FOLDERS:
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / f"{name}.png"
-        fig.savefig(path, dpi=FIG_DPI, bbox_inches="tight")
+        kw = {"bbox_inches": "tight"} if tight else {}
+        fig.savefig(path, dpi=FIG_DPI, **kw)
         written.append(path)
     plt.close(fig)
     return written
@@ -137,10 +144,10 @@ SEED = 42
 CONTAMINATION = 0.05            # expected anomaly rate used by detectors
 TRAIN_TEST_YEARS = (2008, 2018, 2024)  # legacy: superseded by the EVAL_* window
 # Supervised disaster-evaluation window = curated register coverage only.
-# Years outside it (1950-2007, 2024-2025) feed climatology / trends / spatial
+# Years outside it (1950-2007) feed climatology / trends / spatial
 # only and are excluded from the leak-free detection benchmark.
 EVAL_TRAIN_YEARS = (2008, 2018)  # unsupervised detector fit + threshold
-EVAL_TEST_YEARS = (2019, 2023)   # held-out, register-covered evaluation
+EVAL_TEST_YEARS = (2019, 2025)   # held-out, register-covered evaluation (extended)
 N_BOOTSTRAP = 800
 CLIMATOLOGY_WINDOW = 15         # running-window climatology for seasonal anomalies
 PERSISTENCE_WINDOW = 5          # days over which the ensemble score is smoothed

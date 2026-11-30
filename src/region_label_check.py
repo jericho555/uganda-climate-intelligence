@@ -17,7 +17,7 @@ disagreement is disclosed and bounded instead.
 Inputs (all persisted):
   data/full_ensemble.csv        operational surface: location, region, date,
                                 is_anomaly, label_event
-  data/disaster_register.csv    32 events with start/end and affected regions
+  data/disaster_register.csv    38 events with start/end and affected regions
   data/district_lookup.csv      config name -> COD district and COD region
 
 Run:  python src/region_label_check.py

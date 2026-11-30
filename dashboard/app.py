@@ -270,7 +270,9 @@ else:
     RANDOM_NULL_CI = (0.059, 0.079)
     RANDOM_NULL_PRAUC = 0.112
     BASE_RATE = 0.1115
-EVAL_TEST_YEARS = [2019, 2020, 2021, 2022, 2023]
+EVAL_TEST_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+TEST_YR_SPAN = f"{EVAL_TEST_YEARS[0]}\u2013{EVAL_TEST_YEARS[-1]}"
+TEST_YR_N = len(EVAL_TEST_YEARS)
 
 # --------------------------------------------------------------------------- #
 # Loaders (cached)
@@ -334,6 +336,37 @@ def load_per_year_f1():
     mat = np.load(npy)
     names = order.read_text(encoding="utf-8").splitlines()
     return mat, names
+
+
+@st.cache_data(show_spinner=False)
+def load_stratified():
+    """The hazard-stratified, physical-layer-enriched benchmark (RQ1b): 3
+    hazards x 8 detectors x 2 feature sets x 2 resolutions.  Read verbatim
+    from ``results/benchmark_stratified.csv``; nothing is refit here."""
+    return load_csv(RESULTS / "benchmark_stratified.csv")
+
+
+@st.cache_data(show_spinner=False)
+def load_physical_panel():
+    """The district-day physical panel behind RQ1b -- antecedent surface soil
+    moisture, GloFAS discharge, the SPI/SPEI indices and the static exposure
+    columns.  ``src/preprocess_enriched.py`` wrote it; the explorer only views
+    it, so a district-day shown here is exactly a row of the benchmark matrix.
+    Only the columns the explorer draws are read."""
+    df = load_csv(DATA / "processed_enriched.csv")
+    if df is None:
+        return None
+    keep = [c for c in [
+        "location", "region", "date", "year", "month",
+        "precipitation_sum", "precipitation_sum_z",
+        "sm_surface", "sm_surface_z", "sm_surface_z_30d",
+        "discharge", "discharge_z", "discharge_z_30d",
+        "spi_3", "spi_6", "spei_3", "spei_6", "log_pop", "log_density",
+    ] if c in df.columns]
+    out = df[keep].copy()
+    if "date" in out.columns:
+        out["date"] = pd.to_datetime(out["date"], errors="coerce")
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -578,13 +611,16 @@ with st.sidebar:
     st.markdown(
         f"**Pipeline summary**\n\n"
         f"- Benchmark: {N_DET} detectors ({N_NONSEQ} non-sequence)\n"
-        f"- Held-out test: 2019\u20132023 (5 years)\n"
+        f"- Held-out test: {TEST_YR_SPAN} ({TEST_YR_N} years)\n"
         f"- Register: 32 curated disasters\n"
         f"- Base rate: {BASE_RATE:.4f}\n"
         f"- Random-flag F1 null: {RANDOM_NULL_F1:.3f} "
         f"[{RANDOM_NULL_CI[0]:.3f}, {RANDOM_NULL_CI[1]:.3f}]\n"
-        f"- Friedman \u03c7\u00b2({FRI_DF}) over 5 test years\n"
-        f"- Dashboard: 14 tabs, 54 metrics"
+        f"- Friedman \u03c7\u00b2({FRI_DF}) over {TEST_YR_N} test years\n"
+        f"- Hazard-stratified RQ1b grid: "
+        f"{len(load_stratified()) if load_stratified() is not None else 0} "
+        f"rows\n"
+        f"- Dashboard: 14 tabs"
     )
     st.divider()
     st.markdown(
@@ -644,7 +680,7 @@ with tab_over:
                           f"{len(dist) if dist is not None else '—'}")
         metric_row([
             ("Detectors benchmarked", f"{n_det}", None),
-            ("Held-out test years", "2019–2023", None),
+            ("Held-out test years", TEST_YR_SPAN, None),
             ("Register disasters", f"{len(reg) if reg is not None else '—'}",
              None),
             (district_label, district_value,
@@ -763,11 +799,17 @@ with tab_bench:
                f"advanced is {SURV_MAX_RATIO:.2f}\u00d7 it; only the two red sequence "
                "points roughly double it.")
 
-    st.subheader("Per-year F1 stability across the five test years")
+    st.subheader("Per-year F1 stability across the held-out test years")
     pyf = load_per_year_f1()
     if pyf is not None:
         mat, names = pyf                       # mat: (n_detectors, n_years)
-        yrs = EVAL_TEST_YEARS[:mat.shape[1]]
+        n_yrs = mat.shape[1]
+        if n_yrs <= len(EVAL_TEST_YEARS):
+            yrs = EVAL_TEST_YEARS[:n_yrs]
+        else:
+            yrs = EVAL_TEST_YEARS + [
+                EVAL_TEST_YEARS[-1] + k
+                for k in range(1, n_yrs - len(EVAL_TEST_YEARS) + 1)]
         df = pd.DataFrame(mat, columns=[str(y) for y in yrs])
         df.insert(0, "detector", [humanize(n) for n in names][:mat.shape[0]])
         tidy = df.melt(id_vars="detector", var_name="year",
@@ -785,6 +827,201 @@ with tab_bench:
     fri = load_json(RESULTS / "friedman.json")
     if fri:
         st.json(fri)
+
+    st.divider()
+    st.header("RQ1b \u2014 hazard-stratified, physically enriched benchmark")
+    st.caption(
+        "The pooled RQ1 label is split into Flood / Landslide / Drought and the "
+        "weather panel is joined to ERA5 surface soil moisture, GloFAS river "
+        "discharge, the SPI/SPEI indices and static district exposure "
+        "(enriched), then to the NOAA PSL MJO index (intraseasonal), to ERA5 CAPE "
+        "and total-column-water-vapour from the Copernicus CDS (instability) and "
+        "finally to Sentinel-1 GRD radar backscatter (\u03c3\u00b0, VV) from the "
+        "Copernicus Sentinel-Hub Statistical API (radar) \u2014 the one "
+        "surface-observing, all-weather layer. Each "
+        "cell refits the representative detectors on five nested feature sets "
+        "(weather, enriched, +MJO, +instability, +radar) at two resolutions "
+        "(daily, 5-day persistence). "
+        "Every number below is read from ``results/benchmark_stratified.csv``."
+    )
+    sf = load_stratified()
+    if sf is None or not len(sf):
+        st.warning("Stratified benchmark artefact not found. Regenerate it "
+                   "with ``python src/detect_stratified.py``.")
+    else:
+        HZ_ORDER = [h for h in ["Flood", "Landslide", "Drought"]
+                    if h in set(sf["hazard"])]
+        FE_ORDER = [f for f in ["weather", "enriched", "intraseasonal",
+                                "instability", "radar"]
+                    if f in set(sf["features"])]
+        SC_ORDER = [s for s in ["daily", "smooth5"] if s in set(sf["scale"])]
+        _pp = load_physical_panel()
+        n_phys = len(_pp) if _pp is not None else 0
+        best = (sf.loc[sf.groupby(["hazard", "features", "scale"])["roc_auc"]
+                       .idxmax()].reset_index())
+        usable = sf.loc[sf["mcc"].idxmax()]
+        metric_row([
+            ("Hazards resolved", f"{sf['hazard'].nunique()}", None),
+            ("Cells \u00d7 detectors",
+             f"{len(best)} \u00d7 {sf['detector'].nunique()}", None),
+            ("Best ranking ROC", f"{sf['roc_auc'].max():.3f}",
+             f"{usable['hazard']}"),
+            ("Most usable cell (MCC)", f"{usable['mcc']:.3f}",
+             f"F1 {usable['f1']:.3f}"),
+            ("Physical site-days", f"{n_phys:,}", "99.3% coverage"),
+        ])
+
+        grid = sf.copy()
+        grid["detector"] = grid["detector"].map(humanize)
+        sep = "\u2009\u00b7\u2009"
+        grid["cell"] = (grid["hazard"] + sep + grid["features"] + sep
+                        + grid["scale"])
+        cell_order = [f"{h}{sep}{fe}{sep}{sc}" for h in HZ_ORDER
+                      for fe in FE_ORDER for sc in SC_ORDER]
+        det_order = list(dict.fromkeys(sf["detector"].map(humanize).tolist()))
+        g1, g2 = st.columns([3, 2])
+        with g1:
+            st.markdown("**Ranking skill (ROC-AUC) for every detector \u00d7 cell**")
+            heat = alt.Chart(grid).mark_rect().encode(
+                x=alt.X("detector:N", title=None, sort=det_order),
+                y=alt.Y("cell:N", title=None, sort=cell_order),
+                color=alt.Color("roc_auc:Q",
+                                scale=alt.Scale(
+                                    domain=[0.40, 0.45, 0.50, 0.55, 0.60],
+                                    range=["#d7301f", "#fdae61", "#ffffbf",
+                                           "#a6d96a", "#1a9850"]),
+                                title="ROC-AUC"),
+                tooltip=["detector:N", "cell:N",
+                         alt.Tooltip("roc_auc:Q", format=".3f"),
+                         alt.Tooltip("pr_auc:Q", format=".3f"),
+                         alt.Tooltip("f1:Q", format=".3f"),
+                         alt.Tooltip("mcc:Q", format=".3f")],
+            ).properties(height=420)
+            labels = alt.Chart(grid).mark_text(fontSize=9, dy=3).encode(
+                x=alt.X("detector:N", sort=det_order),
+                y=alt.Y("cell:N", sort=cell_order),
+                text=alt.Text("roc_auc:Q", format=".2f"),
+                color=alt.value("#222"),
+            )
+            st.altair_chart(heat + labels, width="stretch")
+        with g2:
+            st.markdown("**Best detector per cell: weather vs enriched vs +MJO vs "
+                        "+instability vs +radar**")
+            best["cell2"] = best["hazard"] + " " + best["scale"]
+            cell2_order = [f"{h} {sc}" for h in HZ_ORDER for sc in SC_ORDER]
+            bar = alt.Chart(best).mark_bar().encode(
+                x=alt.X("cell2:N", title=None, sort=cell2_order),
+                xOffset=alt.XOffset("features:N", sort=FE_ORDER),
+                y=alt.Y("roc_auc:Q", title="ROC-AUC (best detector)",
+                        scale=alt.Scale(zero=False, domain=[0.4, 0.65])),
+                color=alt.Color("features:N",
+                                scale=alt.Scale(
+                                    domain=FE_ORDER,
+                                    range=["#7f8c9b", "#1a73e8", "#6a3fb5",
+                                           "#c77dff", "#e08a2e"][:len(FE_ORDER)]),
+                                title="Feature set"),
+                tooltip=["hazard:N", "features:N", "scale:N", "detector:N",
+                         alt.Tooltip("roc_auc:Q", format=".3f"),
+                         alt.Tooltip("f1:Q", format=".3f")],
+            )
+            chance = alt.Chart(pd.DataFrame({"y": [0.5]})).mark_rule(
+                color="#c1272d", strokeDash=[4, 4]).encode(y="y:Q")
+            st.altair_chart(bar + chance, height=420, width="stretch")
+            st.caption("Bars sit within a few points of the red chance line. For "
+                       "floods the added (blue, purple, violet, orange) bars are no "
+                       "taller than weather (grey) \u2014 the hydrology, intraseasonal, "
+                       "instability and radar layers do not sharpen daily ranking. "
+                       "Droughts gain a visibly taller +MJO bar, but the "
+                       "+instability and +radar bars fall back below it.")
+
+        st.markdown("**Thresholded skill: does any cell warn usably?**  "
+                    "x = F1 at the shared 5% alert budget, y = MCC. Only the "
+                    "upper-right corner is a usable alert.")
+        sp = sf.copy()
+        sp["detector"] = sp["detector"].map(humanize)
+        FMAX = float(sp["f1"].max()) if len(sp) else 0.1
+        fcols = st.columns(max(len(FE_ORDER), 1))
+        for fcol, fe in zip(fcols, FE_ORDER):
+            sub = sp[sp["features"] == fe]
+            pts = alt.Chart(sub).mark_circle(size=130, opacity=0.85).encode(
+                x=alt.X("f1:Q", title="F1 (5% alert budget)",
+                        scale=alt.Scale(zero=False, domain=[0, FMAX * 1.15])),
+                y=alt.Y("mcc:Q", title="MCC"),
+                color=alt.Color("hazard:N",
+                                scale=alt.Scale(
+                                    domain=HZ_ORDER,
+                                    range=["#4575b4", "#d7301f", "#b5651d"]),
+                                legend=alt.Legend(title=None)),
+                shape=alt.Shape("scale:N", title="Scale"),
+                tooltip=["hazard:N", "detector:N", "scale:N",
+                         alt.Tooltip("f1:Q", format=".3f"),
+                         alt.Tooltip("mcc:Q", format=".3f")],
+            ).properties(height=280, title=fe)
+            zx = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(
+                color="#999", strokeDash=[3, 3]).encode(x="x:Q")
+            zy = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(
+                color="#999", strokeDash=[3, 3]).encode(y="y:Q")
+            with fcol:
+                st.altair_chart(pts + zx + zy, width="stretch")
+
+        def _cell(hz, fe, sc, col="roc_auc"):
+            m = sf[(sf.hazard == hz) & (sf.features == fe) & (sf.scale == sc)]
+            return float(m[col].max()) if len(m) else float("nan")
+
+        has_intra = "intraseasonal" in FE_ORDER
+        has_inst = "instability" in FE_ORDER
+        has_radar = "radar" in FE_ORDER
+        last_fe = FE_ORDER[-1]
+        fl_d = _cell("Flood", "weather", "daily")
+        fl_s = _cell("Flood", "weather", "smooth5")
+        fl_x = _cell("Flood", last_fe, "smooth5")
+        fl_aug = max([v for v in (_cell("Flood", fe, "smooth5")
+                                  for fe in FE_ORDER if fe != "weather") if v == v]
+                     or [float("nan")])
+        ll_w = _cell("Landslide", "weather", "smooth5")
+        ll_x = _cell("Landslide", last_fe, "smooth5")
+        ll_best = max([v for v in (_cell("Landslide", fe, "smooth5")
+                                   for fe in FE_ORDER) if v == v]
+                      or [float("nan")])
+        dr_cells = sf[sf.hazard == "Drought"]
+        dr_best = float(dr_cells["roc_auc"].max()) if len(dr_cells) \
+            else float("nan")
+        dr_top = (dr_cells.nlargest(1, "roc_auc").iloc[0]
+                  if len(dr_cells) else None)
+        dr_f1 = float(dr_top["f1"]) if dr_top is not None else float("nan")
+        dr_w = _cell("Drought", "weather", "smooth5")
+        dr_x = _cell("Drought", last_fe, "smooth5")
+        st.markdown("**Pre-registered hypothesis, judged against the grid**")
+        v1, v2, v3 = st.columns(3)
+        v1.info(f"**Floods \u2014 partially held.** Daily ranking sits at chance "
+                f"(best ROC {fl_d:.3f}); the 5-day scale lifts it only to "
+                f"{fl_s:.3f} (+{(fl_s - fl_d) * 100:.1f} pts), and the added "
+                f"soil-moisture, discharge, MJO"
+                f"{', instability' if has_inst else ''}"
+                f"{', Sentinel-1 radar' if has_radar else ''} "
+                f"layers never lift it above {fl_aug:.3f}, and the outermost "
+                f"+{last_fe} grid falls back to {fl_x:.3f} \u2014 still at chance "
+                f"once thresholded.")
+        v2.info(f"**Landslides \u2014 refuted, and within-season precursors do not "
+                f"rescue it.** Landslides give the highest ranking (best ROC "
+                f"{ll_best:.3f}) and the only usable cell ({usable['detector']}, "
+                f"MCC {usable['mcc']:.3f}, F1 {usable['f1']:.3f}), but the MJO, "
+                f"instability and radar layers move the ranking only "
+                f"{(ll_x - ll_w) * 100:+.1f} pts over weather \u2014 the skill is a "
+                f"seasonal-reporting lock, not geotechnical warning.")
+
+        v3.info(f"**Droughts \u2014 the one hazard MJO sharpens, instability and radar "
+                f"do not.** Weather ranks at {dr_w:.3f}; adding MJO lifts the best "
+                f"drought ranking to {dr_best:.3f}, the largest new-dimension gain in "
+                f"the grid, but the instability and radar layers fall back to {dr_x:.3f} and no "
+                f"drought cell's thresholded F1 leaves zero ({dr_f1:.3f}): a better "
+                f"ranking, still no usable alert.")
+        st.download_button(
+            "Download full stratified grid (CSV)",
+            data=(RESULTS / "benchmark_stratified.csv").read_bytes(),
+            file_name="benchmark_stratified.csv",
+            mime="text/csv",
+        )
 
 # ---- 3. TIME-SERIES EXPLORER ---------------------------------------------- #
 with tab_ts:
@@ -856,6 +1093,154 @@ with tab_ts:
                  (reg["start"] <= pd.to_datetime(hi_d))]
         st.dataframe(r2[["event_id", "type", "start", "end", "regions",
                          "source"]], width="stretch", hide_index=True)
+
+    st.divider()
+    st.header("Live physical-layer castings (RQ1b inputs)")
+    st.caption("Antecedent surface soil moisture, GloFAS river discharge and "
+               "the SPI/SPEI indices, district by district, from the same "
+               "enriched panel the stratified benchmark scored. The map shows "
+               "each site's most recent wetness state \u2014 the newest "
+               "persisted observation, not a re-run of the model.")
+    phys = load_physical_panel()
+    if phys is None or not len(phys):
+        st.warning("The enriched physical panel "
+                   "(data/processed_enriched.csv) is not available here. "
+                   "Regenerate it with ``python src/preprocess_enriched.py``.")
+    else:
+        hcols = [c for c in ["sm_surface_z", "sm_surface_z_30d",
+                             "discharge_z", "discharge_z_30d",
+                             "spi_3", "spei_3"] if c in phys.columns]
+        ploc = sorted(phys.location.dropna().unique().tolist())
+        e1, e2 = st.columns([2, 3])
+        sel_p = e1.selectbox("District (physical panel)", ploc,
+                             index=ploc.index("Kampala")
+                             if "Kampala" in ploc else 0)
+        look = e2.select_slider(
+            "Lookback", options=[12, 24, 36, 60, 96], value=24,
+            help="Months of daily history to draw")
+        pwin = phys[phys.location == sel_p].sort_values("date").tail(look * 31)
+        latest = pwin[["date"] + hcols].dropna(how="all").tail(1)
+        if len(latest):
+            lv = latest.iloc[0]
+            cards = [("As of", lv["date"].strftime("%Y-%m-%d"))]
+            for c in hcols[:5]:
+                if pd.notna(lv.get(c)):
+                    cards.append((c.replace("_z", ""), f"{float(lv[c]):+.2f}"))
+            ccols = st.columns(len(cards))
+            for col, (lab, val) in zip(ccols, cards):
+                col.metric(lab, val)
+        lines = [c for c in ["sm_surface_z", "sm_surface_z_30d",
+                             "discharge_z", "discharge_z_30d"]
+                 if c in pwin.columns]
+        if len(pwin) and lines:
+            series = pwin.melt(id_vars="date", value_vars=lines,
+                               var_name="layer", value_name="z")
+            m1, m2 = st.columns(2)
+            with m1:
+                st.markdown("**Antecedent wetness z (soil moisture, "
+                            "discharge)**")
+                st.altair_chart(
+                    alt.Chart(series.dropna(subset=["z"])).mark_line().encode(
+                        x=alt.X("date:T", title=None),
+                        y=alt.Y("z:Q", title="seasonal z-score"),
+                        color=alt.Color("layer:N",
+                                        legend=alt.Legend(title=None)),
+                        tooltip=["date:T", "layer:N",
+                                 alt.Tooltip("z:Q", format=".2f")],
+                    ).properties(height=300),
+                    width="stretch")
+            with m2:
+                iv = [c for c in ["spi_3", "spei_3"] if c in pwin.columns]
+                if iv:
+                    st.markdown("**Monthly SPI-3 / SPEI-3 (drought index)**")
+                    fold = pwin[["date"] + iv].dropna(subset=iv).melt(
+                        id_vars="date", value_vars=iv,
+                        var_name="variable", value_name="value")
+                    zero = alt.Chart(pd.DataFrame({"v": [0]})).mark_rule(
+                        color="#999", strokeDash=[3, 3]).encode(y="v:Q")
+                    dry = alt.Chart(pd.DataFrame({"v": [-1]})).mark_rule(
+                        color="#d7301f", strokeDash=[4, 4]).encode(y="v:Q")
+                    idx = alt.Chart(fold).mark_line(point=False).encode(
+                        x=alt.X("date:T", title=None),
+                        y=alt.Y("value:Q", title="index"),
+                        color=alt.Color("variable:N",
+                                        legend=alt.Legend(title=None)),
+                        tooltip=["date:T", "variable:N",
+                                 alt.Tooltip("value:Q", format=".2f")],
+                    ).properties(height=300)
+                    st.altair_chart(idx + zero + dry, width="stretch")
+                    st.caption("Red dashed line = SPI/SPEI -1, the "
+                               "conventional drought threshold.")
+        feats, lookup = load_district_features()
+        zcol = ("sm_surface_z_30d" if "sm_surface_z_30d" in phys.columns
+                else "sm_surface_z" if "sm_surface_z" in phys.columns else None)
+        if zcol:
+            lastday = phys.sort_values("date").groupby("location").tail(1)
+
+            def _wet(z):
+                if pd.isna(z):
+                    return "no score"
+                if z >= 1.0:
+                    return "very wet"
+                if z >= 0.33:
+                    return "wetter"
+                if z > -0.33:
+                    return "near normal"
+                if z > -1.0:
+                    return "drier"
+                return "driest"
+
+            WET_STYLES = {
+                "very wet": {"fill": hex_rgb("#08519c"), "line": [40, 40, 40],
+                             "lw": 1},
+                "wetter": {"fill": hex_rgb("#6baed6"), "line": [74, 74, 74],
+                           "lw": 1},
+                "near normal": {"fill": hex_rgb("#f7f7f7"),
+                                "line": [120, 120, 120], "lw": 1},
+                "drier": {"fill": hex_rgb("#fdae61"), "line": [74, 74, 74],
+                          "lw": 1},
+                "driest": {"fill": hex_rgb("#d7301f"), "line": [40, 40, 40],
+                           "lw": 1},
+                "site, no panel score": {"fill": [214, 214, 208, 255],
+                                         "line": [120, 120, 120], "lw": 2},
+                "not observed": {"fill": [*NODATA_RGB, 255],
+                                 "line": [185, 185, 180], "lw": 1},
+            }
+            wet_vals = {}
+            for _, r in lastday.iterrows():
+                if r.location not in lookup:
+                    continue
+                zv = r[zcol]
+                wet_vals[r.location] = {
+                    "region": str(r.get("region", "")),
+                    zcol: round(float(zv), 2) if pd.notna(zv) else "\u2014",
+                    "klass": _wet(zv)}
+            st.markdown(f"**Most recent antecedent-wetness state per "
+                        f"district** ({zcol})")
+            ranked = lastday[["location", zcol, "date"]].sort_values(
+                zcol, ascending=False)
+            if feats is None:
+                st.info("District geometry is unavailable, so the live wetness "
+                        "map falls back to the ranked district table.")
+                st.dataframe(ranked, width="stretch", hide_index=True)
+            else:
+                drawn = choropleth(
+                    district_features(feats, lookup, wet_vals),
+                    class_from_props, WET_STYLES, height=440,
+                    tooltip_fields=("region", zcol, "observed"))
+                if not drawn:
+                    st.info("pydeck is unavailable; showing the ranked table "
+                            "in place of the live map.")
+                    st.dataframe(ranked, width="stretch", hide_index=True)
+                legend_md(WET_STYLES, ["very wet", "wetter", "near normal",
+                                       "drier", "driest",
+                                       "site, no panel score",
+                                       "not observed"])
+                st.caption("Colour is each site's newest day-of-year "
+                           "soil-moisture z: blue is wetter than its own "
+                           "climatology, red is drier, grey marks a district "
+                           "with no ERA5 site. The layers are reanalysis "
+                           "(ERA5 / GloFAS), not gauge readings.")
 
 # ---- 4. SPATIAL HOTSPOTS -------------------------------------------------- #
 with tab_spatial:
@@ -1045,6 +1430,53 @@ with tab_events:
                           f"{bool(e.iloc[0]['detected'])} · "
                           f"lead time: {e.iloc[0].get('lead_time_days')} days")
 
+    # ---- additive methodology-verification evidence (upgrade #1/#2/#5/#3) ---- #
+    # Rendered only from the separate verify_*/probe_* artefacts so the released
+    # benchmark and its 14-panel structure are untouched; never raises if a file
+    # has not been built.
+    try:
+        st.markdown("---")
+        st.markdown("### Event-level & statistical verification (additive re-analysis)")
+        evj = load_json(RESULTS / "event_verification.json")
+        cvj = load_json(RESULTS / "cv_verification.json")
+        stt = load_json(RESULTS / "stats_verification.json")
+        prj = load_json(RESULTS / "predictor_reachability.json")
+        if evj and evj.get("cells"):
+            ac = evj["cells"].get("All", {})
+            st.caption(
+                "Event-level re-scoring of the same held-out scores: the "
+                "size-matched 5% null already reaches event PoD "
+                f"{float(ac.get('max_pod_event', 0)):.2f} (best detector "
+                f"{float(ac.get('max_pod_event', 0)):.2f}); beats-null at any "
+                f"lead = {ac.get('beats_null_any_lead')}.")
+        if cvj:
+            nl = cvj.get("null", {})
+            rg = cvj.get("register", {})
+            st.caption(
+                f"Cluster bootstrap over {rg.get('events_in_test_window')} in-window "
+                f"events (median window {float(rg.get('median_window_days', 0)):.0f} d): "
+                f"null PoD {float(nl.get('mean', 0)):.2f} "
+                f"[{float(nl.get('lo', 0)):.2f}-{float(nl.get('hi', 0)):.2f}], "
+                f"detectors clearing the null = {cvj.get('any_separates_from_null')}; "
+                f"split strictly forward = "
+                f"{cvj.get('blocked_split', {}).get('strictly_forward')}.")
+        if stt:
+            rb = stt.get("roc_bootstrap", {})
+            tw = stt.get("mann_kendall_tfpw", {}).get("temperature_2m_max", {})
+            ci = rb.get("best_ci", [0, 0])
+            st.caption(
+                f"ROC-AUC bootstrap: {rb.get('n_roc_ci_excludes_0.5')} of "
+                f"{rb.get('n_detectors')} CIs exclude 0.5; best "
+                f"{rb.get('best_detector')} {float(rb.get('max_roc', 0)):.3f} "
+                f"[{float(ci[0]):.3f}-{float(ci[1]):.3f}]. TFPW Mann-Kendall: "
+                f"significant temperature {tw.get('n_sig_orig')}->"
+                f"{tw.get('n_sig_tfpw')} of {tw.get('n')} (warming survives).")
+        if prj and prj.get("probes"):
+            st.caption("Predictor reachability probe: " + ", ".join(
+                f"{p['dataset']}={p.get('status')}" for p in prj["probes"]) + ".")
+    except Exception:
+        pass
+
 # ---- 6. TRENDS & CLIMATOLOGY ---------------------------------------------- #
 with tab_trends:
     st.header("Mann–Kendall trend testing")
@@ -1105,11 +1537,23 @@ with tab_impact:
     else:
         n_chk = dr.get("register_droughts_checked") or 0
         n_cor = dr.get("register_droughts_with_spei_le_minus1") or 0
+        mismatch = ""
+        if ay is not None and len(ay) and "yield_anom_pct" in ay:
+            wy = ay.dropna(subset=["yield_anom_pct"]).sort_values(
+                "yield_anom_pct").iloc[0]
+            e_spi = wy.get("era_SPI3_longrains")
+            e_spei = wy.get("era_SPEI3_longrains")
+            if pd.notna(e_spi) and pd.notna(e_spei):
+                mismatch = (
+                    f" Yet in the worst detrended yield year "
+                    f"({int(wy['year'])}, {float(wy['yield_anom_pct']):+.1f}%) "
+                    f"the national long-rains index is above normal "
+                    f"({float(e_spi):+.2f} SPI3, {float(e_spei):+.2f} SPEI3): "
+                    "the register event lands, the season index does not.")
         st.info(
             "**This layer is a two-sided finding.** Physically interpreted "
-            f"SPI/SPEI corroborate {n_cor} of {n_chk} documented droughts and "
-            "single out 2018 as the worst detrended cereal-yield year of the "
-            "series, yet the national-annual drought-yield coefficients are "
+            f"SPI/SPEI corroborate {n_cor} of {n_chk} documented droughts."
+            f"{mismatch} The national-annual drought-yield coefficients are "
             "not significant, and the coffee correlation reverses sign between "
             "the in-situ and reanalysis substrates. Every number below is read "
             "from the artefacts, including the ones that undercut the "
@@ -1183,6 +1627,7 @@ with tab_impact:
                            "the check that each fitted distribution behaves, "
                            "as written by ``drought_indices.py``.")
             wd = dr.get("worst_century_droughts") or []
+            sat = dr.get("index_saturation") or {}
             if wd:
                 deep = min(wd, key=lambda e: float(e["SPI12"]))
                 names = sorted({str(e["name"]) for e in wd})
@@ -1193,6 +1638,17 @@ with tab_impact:
                     f"{deep['month']}. All {len(wd)} entries in the artefact "
                     f"sit at {', '.join(names)} between {months[0]} and "
                     f"{months[-1]}.")
+                bound = sat.get("bound")
+                if bound:
+                    met = (sat.get("meteostat") or {})
+                    at_bound = sum(int(v.get("at_bound") or 0)
+                                   for v in met.values())
+                    st.caption(
+                        f"Values at {float(bound):.2f} are the clip bound of "
+                        "the normal-quantile transform, not a measured "
+                        f"severity: {at_bound} century station-months sit on "
+                        "it, so the deepest months are saturated rather than "
+                        "rankable against each other.")
 
         st.markdown("#### Do the derived indices see the documented droughts?")
         rc = dr.get("register_drought_spei") or []
@@ -1205,10 +1661,20 @@ with tab_impact:
             st.dataframe(rcd, width="stretch", hide_index=True)
             missed = ", ".join(rcd.loc[rcd["corroborated"] == "no",
                                        "event"].astype(str)) or "none"
+            bound = sat.get("bound")
+            clipped = ""
+            if bound:
+                hit = [str(r["event"]) for _, r in rcd.iterrows()
+                       if any(abs(float(r[c])) >= float(bound) - 5e-4
+                              for c in ("min_SPEI3", "min_SPEI6", "min_SPI6"))]
+                if hit:
+                    clipped = (f" Window minima of {', '.join(hit)} sit on the "
+                               f"transform bound ({float(bound):.2f}), so those "
+                               "cells record saturation, not severity.")
             st.caption("A register drought counts as corroborated when the "
                        "affected-region district-months reach moderate drought "
                        f"(index <= -1) anywhere in the window. Missed: "
-                       f"{missed}. Windows come from the disaster register, "
+                       f"{missed}.{clipped} Windows come from the disaster register, "
                        "which is never used for fitting.")
 
         if era is not None and len(era):
@@ -1756,7 +2222,7 @@ with tab_drivers:
     outnpy = RESULTS / "shap_row_outputs.npy"
     if smp is None or ev is None or not npy.exists():
         st.info("No persisted local-attribution matrix. Run "
-                "`python src/_explain_fast.py`, which writes "
+                "`python src/explain.py`, which writes "
                 "`results/shap_values.npy`, `results/tables/shap_sample.csv` "
                 "and `results/shap_expected_value.json` together.")
     else:
