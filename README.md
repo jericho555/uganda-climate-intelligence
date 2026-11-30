@@ -102,7 +102,7 @@ The pipeline ends by auditing its own deliverables:
 python src/verify_release.py            # add --skip-dashboard if Streamlit is absent
 ```
 
-The gate runs 367 assertions, and that number is asserted too: its final check
+The gate runs 377 assertions, and that number is asserted too: its final check
 compares the sentence you are reading with what the run actually counted, so the
 count cannot go stale quietly. The assertions cover the figure mirror (same PNG
 set, byte-identical, ≥300 dpi read

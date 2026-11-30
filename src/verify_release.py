@@ -297,6 +297,19 @@ def check_figure_claims() -> None:
     check("the nowcast caption's leading district is the top score",
           f"{top['location']} ({round(float(top['risk']))})" in cap,
           f"{top['location']} {top['risk']}")
+    # The sentence that introduces the nowcast quotes four district scores beside
+    # the caption's own. The figure labels every district with ``:.0f``, and the
+    # sentence carried Lira and Luweero at 91 while the map next to it printed 92
+    # for the same 91.5: a rounding disagreement inside a single sentence.
+    score = {r["location"]: f"{float(r['risk']):.0f}" for r in last}
+    quoted = [f"Soroti ({score['Soroti']}, Extreme)",
+              f"Lira and Luweero {score['Lira']}",
+              f"Tororo and Kumi {score['Tororo']}"]
+    check("the district scores the body quotes are the artefact's, rounded as the figure rounds",
+          all(q in tex for q in quoted) and score["Lira"] == score["Luweero"]
+          and score["Kumi"] == score["Tororo"],
+          ", ".join(f"{k} {score[k]}" for k in
+                    ("Soroti", "Lira", "Luweero", "Kumi", "Tororo")))
     labelled = re.search(r'nlargest\((\d+),\s*"risk"\)', ew)
     check("the number of labelled districts in the caption is the figure's",
           labelled is not None
@@ -341,6 +354,37 @@ def check_figure_claims() -> None:
           f"{sites} sites, {full_sites} of them with the full record" in cap
           and "district-weighted" not in cap,
           f"{pc['era5_complete_year_loc_rows']} district-years, {sites}/{full_sites} sites")
+
+    # ---- what a caption is allowed to talk about ---------------------------
+    # A caption describes the artwork. The intervals caption used to close with
+    # "figures_early_warning.py reads the widths straight from the published
+    # summary, so the figure cannot drift from the text" -- a claim about the
+    # repository, not about the plot. The reader cannot check it, it spends words
+    # against the venue limit, and it is the same genre of statement that let the
+    # architecture caption go stale: an assurance about tooling ages, a result
+    # does not. The enforceable version of that assurance lives in this file
+    # (every conformal width and coverage figure is re-derived from the summary),
+    # and the explanatory version lives in the script's own docstring.
+    chatter = re.compile(r"cannot drift|hard-?coded|straight from the published"
+                         r"|reads the widths|so the figure cannot"
+                         r"|\bpinned by the gate\b|our release gate", re.I)
+    bodies, q = [], 0
+    while True:
+        q = tex.find("\\caption{", q)
+        if q < 0:
+            break
+        depth, end = 1, q + len("\\caption{")
+        while end < len(tex) and depth:
+            depth += {"{": 1, "}": -1}.get(tex[end], 0)
+            end += 1
+        bodies.append(tex[q + len("\\caption{"):end - 1])
+        q = end
+    offenders = [b[max(0, m.start() - 45):m.start() + 55]
+                 for b in bodies for m in chatter.finditer(b)]
+    check("no figure caption argues about the repository instead of the plot",
+          len(bodies) >= 10 and not offenders,
+          f"{len(bodies)} captions scanned"
+          + (" | offender: " + " // ".join(offenders[:2]) if offenders else ""))
 
 
 def check_manuscript() -> None:
@@ -420,6 +464,51 @@ def check_manuscript() -> None:
            if any(ch in l for ch in ("\u2014", "\u2013", "\u2212", "\u00a0"))]
     check("no unicode dashes/nbsp left in the source", not bad,
           f"line(s) {bad[:6]}" if bad else "")
+
+    # BibTeX copies a field's text into the .bbl verbatim, so a character that is
+    # an alignment tab, a superscript or a parameter in the source is not caught in
+    # the .bib at all. It surfaces pages later inside output.bbl as "Missing $"
+    # inserted, and the math mode then opened swallows the next \bibitem, so the
+    # reference that follows the broken one is reported as invalid instead. The
+    # entry that does this here names committed result files inside a note. Text
+    # inside $...$ (a greek letter in a title) and inside \url{} (an address with
+    # underscores) is legal, so those regions are blanked before the scan.
+    def _blank(text: str, pattern: str) -> str:
+        return re.sub(pattern, lambda mt: " " * len(mt.group(0)), text)
+
+    broken = []
+    for i, line in enumerate(entries.splitlines(), 1):
+        if line.lstrip().startswith("%"):
+            continue
+        probe = _blank(_blank(line, r"\$[^$]*\$"), r"\\url\{[^}]*\}")
+        for esc in ("\\_", "\\&", "\\#", "\\$", "\\%", "\\^"):
+            probe = probe.replace(esc, "  ")
+        if any(ch in probe for ch in "_#$%^&"):
+            broken.append(i)
+    check("no bibliography field carries a character that breaks text mode",
+          not broken, f"references.bib line(s) {broken[:6]}" if broken
+          else f"{len(entries.splitlines())} lines scanned")
+
+    # An address typed straight into a field arrives in the reference list as one
+    # unbreakable box, which is how a reliefweb bulletin link sets an overfull line
+    # an editor sees in the log. \url{} is the same text with breakpoints.
+    naked = [i for i, line in enumerate(entries.splitlines(), 1)
+             if "http" in line and "\\url{" not in line]
+    check("every address in the bibliography is wrapped in \\url{}", not naked,
+          f"references.bib line(s) {naked[:6]}" if naked
+          else f"{entries.count('http')} addresses wrapped")
+
+    # LaTeX answers a bare [h] with "`h' float specifier changed to `ht'": the
+    # source asked for something the formatter refuses to promise, so the source is
+    # what needs correcting. The venue overlays are scanned too, because they are
+    # inserted into the same float-filling machinery.
+    float_src = list(roots_dir)
+    float_src += sorted((C.ROOT / "venues").glob("*/*.tex"))
+    lazy = [f"{p.name}:{i + 1}" for p in float_src
+            for i, l in enumerate(read_text(p).splitlines())
+            if re.search(r"\\begin\{(figure|table)\}\[h\]", l)]
+    check("no float asks for a placement LaTeX will rewrite", not lazy,
+          ", ".join(lazy[:6]) if lazy else f"{len(float_src)} source files")
 
     # Front-matter limits, quoted from the journals' own guide for authors. Climate
     # Risk Management: "You are required to provide a concise and factual abstract
@@ -955,6 +1044,47 @@ def check_consistency() -> None:
               f"$n={lint(n_test)}$" in flat and all(s in flat for s in caps),
               f"n {n_test}, " + ", ".join(caps))
 
+    # -- what the artwork and the prose call the remaining gap --------------
+    # The architecture figure's gap box, its caption and the RQ6 answer all
+    # described soil moisture, exposure and impact data as still missing, two
+    # sections after the stratified grid had joined and scored them. The enriched
+    # panel header is the record of what the pipeline carries, so a gap box that
+    # names one of its columns is provably stale, and a gap box that names an
+    # absent trigger must find it absent.
+    with open(C.DATA / "processed_enriched.csv", encoding="utf-8") as fh:
+        panel = {c.strip() for c in fh.readline().split(",")}
+    coupled = {"soil moisture": "sm_surface", "discharge": "discharge",
+               "river": "discharge", "exposure": "log_pop", "population": "log_pop",
+               "vapour": "tcwv", "instability": "cape", "radar": "sig0_vv_db",
+               "backscatter": "sig0_vv_db", "mjo": "mjo_pc1"}
+    triggers = ("slope", "lithology", "land cover", "drainage")
+    art = read_text(C.ROOT / "src" / "figures_early_warning.py")
+    gi = art.find("_box(ax, gx")
+    gseg = art[gi:art.find("_arrow", gi)] if gi >= 0 else ""
+    boxtext = " ".join(s for s in re.findall(r'"([^"]*)"', gseg)
+                       if not s.startswith("#")).replace("\\n", " ").lower()
+    stale = [t for t, col in coupled.items() if t in boxtext and col in panel]
+    check("the architecture gap box names nothing the enriched panel already carries",
+          bool(boxtext) and not stale,
+          f"{len(panel)} panel columns; box reads: {boxtext[:150]}"
+          + (f"; still called missing: {stale}" if stale else ""))
+    named = [t for t in triggers if t in boxtext]
+    check("the triggers the gap box names are absent from the panel it is drawn against",
+          len(named) >= 2 and not [t for t in named if t.replace(" ", "_") in panel],
+          f"named {named}; none of them is a column of processed_enriched.csv")
+    gcap = _caption(flat, "fig:architecture")
+    check("the architecture caption states the coupling as scored, not as promised",
+          "stratified re-run" in gcap and "raised no hazard" in gcap
+          and len([t for t in triggers if t in gcap]) >= 2
+          and "absent from a weather-only" not in gcap,
+          gcap[:160] if gcap else "no fig:architecture caption found")
+    restated = flat.count("raised no hazard into a usable alert")
+    check("no surface still promises to add what the stratified grid already scored",
+          restated >= 3
+          and "a feature space that is currently weather-only" not in flat
+          and "exposure, soil-moisture and impact data" not in flat,
+          f"{restated} restatements (RQ6, architecture, discussion), no stale promise")
+
     # -- the regional-label sensitivity the threats section bounds -----------
     rl_p = C.RESULTS / "region_label_sensitivity.json"
     check("regional-label sensitivity artefact exists", rl_p.exists())
@@ -1287,6 +1417,15 @@ def check_artefacts() -> None:
     cu = ews.get("carry_uncertainty") or {}
     check("nowcast carries a measured uncertainty envelope",
           bool(cu.get("all_district_months")) and bool(cu.get("from_high_or_extreme")))
+    # The note is a literal in the code that is copied into a shipped artefact, so
+    # editing one without re-running the other leaves the release self-contradictory.
+    src_ew = read_text(C.ROOT / "src" / "early_warning.py")
+    ni = src_ew.find("note=(")
+    nseg = src_ew[ni:src_ew.find("),", ni)] if ni >= 0 else ""
+    written = "".join(re.findall(r'"([^"]*)"', nseg))
+    check("the shipped nowcast note is the note the code writes",
+          bool(written) and written == (ews.get("note") or "").strip(),
+          f"source {len(written)} chars, artefact {len(ews.get('note') or '')} chars")
 
     digest = json.loads(read_text(C.RESULTS / "results_digest.json"))
     check("results digest exports the nowcast summary",
