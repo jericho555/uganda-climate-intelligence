@@ -339,12 +339,13 @@ licences permit.
 
 The code is public at
 <https://github.com/jericho555/uganda-climate-intelligence> and archived on Zenodo
-at <https://doi.org/10.5281/zenodo.24666736> (record 24666736: `v1.2.0`, resource
+at <https://doi.org/10.5281/zenodo.24683478> (record 24683478: `v1.3.0`, resource
 type *software*, open access, 9.4 MB, published 2026-11-30 under the concept DOI
 <https://doi.org/10.5281/zenodo.24595669>). `v1.1.0` was the first version
-published, on 2026-11-27; the local tag `v1.0.0` has no GitHub release and no
-Zenodo record, so it names no version of the deposit. `CITATION.cff` plus
-`.zenodo.json` carry the metadata Zenodo ingests. The manuscript cites the
+published, on 2026-11-27; the tag `v1.0.0` was pushed with the others but has no
+GitHub release and no Zenodo record, so it names no version of the deposit.
+`CITATION.cff` plus `.zenodo.json` carry the metadata Zenodo ingests. The
+manuscript cites the
 *version* DOI of the release whose tree the gate verified, not the concept DOI,
 because a version DOI names the exact archive the reported numbers came from and
 the concept DOI follows whatever is newest.

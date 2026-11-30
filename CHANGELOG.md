@@ -9,10 +9,14 @@ All notable changes to the Uganda Climate Intelligence Framework (UCIF).
 Cut for the same three submission packages after two defects surfaced in the last
 mile: the release contradicted itself about what the pipeline still lacks, and the
 LaTeX source would not compile. Its tree is the one `src/verify_release.py` verifies
-at 377/377. The minted version DOI and the real archive size are written back into
-`CITATION.cff`, `.zenodo.json`, the README archive paragraph and the availability
-section after Zenodo publishes this tag, because a release cannot carry the DOI its
-own release causes (see `v1.2.0`, which did the same in two commits).
+at 377/377. Zenodo published the release as record 24683478
+(`10.5281/zenodo.24683478`, 9,439,859 bytes, `mit-license`) under concept DOI
+24595669, six seconds after the GitHub release went out; the minted DOI is written
+back into `CITATION.cff`, the README archive paragraph, the CRM checklist and the
+article's availability section, and the EMS availability tag list now names
+`v1.1.0`, `v1.2.0` and `v1.3.0` as the three published versions. A release cannot
+carry the DOI its own release causes, so that write-back is a commit after the tag
+(see `v1.2.0`, which did the same in two commits).
 
 ### Fixed
 - **The skill-gap claim outlived the data that closed it.** The architecture figure's
