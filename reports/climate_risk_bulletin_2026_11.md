@@ -1,107 +1,116 @@
 # Uganda Climate Risk Bulletin — November 2026
 
-*Generated:* 2026-11-27 17:41
+*Generated:* 2026-11-29 14:16
 
-*Data sources:* ERA5 reanalysis (2008-2023), FAOSTAT cereal yields (1961-2024), curated disaster register (32 events)
+*Data sources:* ERA5 reanalysis (2008-01-01 to 2025-12-31), FAOSTAT cereal yields (1961-2024), curated disaster register (38 events)
 
 ---
 
 ## Executive Summary
 
-**Drought Early Warning:** As of 2023-12-01, 1 district(s) are in Alert status, 2 in Warning, and 4 in Watch.
+**Drought Early Warning:** As of 2025-12-01, 2 district(s) are in Alert status, 6 in Warning, and 1 in Watch.
+Districts with 3+ month SPI decline: FortPortal.
 
-**Crop Yield Forecast:** For 2023, the national cereal yield is projected to be -0.2% from trend (95% PI: [-30.1, 29.7]%). Probability of below-normal yield: 13.5%.
-Model skill: climatology beats model.
+**Crop Yield Forecast:** For 2025, the national cereal yield is projected to be -3.0% from trend (95% PI: [-32.1, 26.2]%). Probability of below-normal yield: 17.2%.
+Model skill: model beats climatology.
 
-**Seasonal Outlook:** 112 district-month(s) are forecast as below-normal precipitation.
-Seasonal forecast escalated 63 district(s) to a higher risk tier.
+**Seasonal Outlook:** 61 district-month(s) are forecast as below-normal precipitation.
+Seasonal forecast escalated 24 district-month(s) to a higher risk tier.
 
 ## Drought Early Warning
 
-**As of:** 2023-12-01
+**As of:** 2025-12-01
 
 ### District Status Summary
 
 | Status | Count |
 |--------|-------|
-| Normal | 9 |
-| Watch | 4 |
-| Warning | 2 |
-| Alert | 1 |
+| Normal | 10 |
+| Watch | 1 |
+| Warning | 6 |
+| Alert | 2 |
 
 ### Validation Against Documented Droughts
 
-- Hits: 34
-- False alarms: 837
+- Hits: 42
+- False alarms: 925
 - Misses: 0
 - Hit rate: 100.0%
 
 ### Districts in Warning or Alert
 
-- **FortPortal** (Western): Warning — SPI-6 = -1.11, trajectory = stable
-- **Mbale** (Eastern): Alert — SPI-6 = -1.51, trajectory = improving
-- **Mityana** (Central): Warning — SPI-6 = -1.24, trajectory = improving
+- **FortPortal** (Western): Warning — SPI-6 = -1.22, trajectory = deteriorating
+- **Jinja** (Eastern): Warning — SPI-6 = -1.10, trajectory = deteriorating
+- **Kampala** (Central): Warning — SPI-6 = -1.35, trajectory = deteriorating
+- **Luweero** (Central): Alert — SPI-6 = -1.71, trajectory = deteriorating
+- **Mbale** (Eastern): Warning — SPI-6 = -1.29, trajectory = stable
+- **Mityana** (Central): Warning — SPI-6 = -1.11, trajectory = deteriorating
+- **Mukono** (Central): Alert — SPI-6 = -2.00, trajectory = deteriorating
+- **Wakiso** (Central): Warning — SPI-6 = -1.48, trajectory = deteriorating
 
 ### Limitations
 
-- District SPI-12 infeasible on 16-year ERA5 window; only SPI-3/SPI-6 computed
+- District SPI-12 infeasible on the 18-year ERA5 window; only SPI-3/SPI-6 computed
 - SPI nowcast is a condition indicator, not a probabilistic forecast
-- Validation uses documented drought events; small sample (4 droughts) limits statistical power
+- Validation uses documented drought events; small sample (5 droughts) limits statistical power
 
 ## Crop Yield Impact Forecast
 
 **Model:** yield_anomaly ~ growing-season SPI-3 (national mean)
-- Years: 2008-2023 (n=16)
+- Years: 2008-2024 (n=17)
 - R² = 0.076
-- RMSE = 15.27%
-- Pearson r = 0.275 (p=0.302)
+- RMSE = 14.87%
+- Pearson r = 0.275 (p=0.285)
 
-**2023 Projection:**
-- Current SPI = -0.079
-- Projected yield anomaly = -0.19%
-- 95% prediction interval: [-30.13, 29.74]%
-- P(below-normal) = 13.5%
+**2025 Projection:**
+- Current SPI = -0.335
+- Projected yield anomaly = -2.96%
+- 95% prediction interval: [-32.11, 26.19]%
+- P(below-normal) = 17.2%
 
-**Skill check:** climatology beats model
-- Holdout RMSE / Climatology RMSE = 1.308
+**Skill check:** model beats climatology
+- Holdout RMSE / Climatology RMSE = 0.667
 
 ### Limitations
 
 - National scale only; no district-level yield data
-- Few overlapping years (16) -> wide confidence intervals
+- Few overlapping years (17) -> wide confidence intervals
 - Correlation does not imply causation; technology trend removed by detrending
-- Skill check: climatology_beats_model
+- Skill check: model_beats_climatology
 
 ## Seasonal Climate Outlook
 
 **Districts:** 19
 **Forecast months:** 7
+**Forecast window:** 2026-11 to 2027-05
+**EW tier snapshot month:** 2025-12
 
 ### Forecast Class Distribution
 
 | Class | Count |
 |-------|-------|
-| Below Normal | 112 |
-| Near Normal | 0 |
-| Above Normal | 0 |
+| Below Normal | 61 |
+| Near Normal | 11 |
+| Above Normal | 61 |
 
 ### Escalated Risk Status
 
 | Status | Count |
 |--------|-------|
-| Normal | 63 |
-| Watch | 0 |
-| Warning | 28 |
-| Alert | 21 |
+| Normal | 70 |
+| Watch | 4 |
+| Warning | 24 |
+| Alert | 35 |
 
-**Districts escalated:** 63
+**District-months escalated:** 24
 
 ### Limitations
 
 - Seasonal forecast skill over East Africa is modest (precipitation particularly)
 - Statistical downscaling assumes forecast bias is stationary
-- Tercile classification uses fixed thresholds (+/-10%) rather than historical distribution
+- Classification uses fixed thresholds (+/-10%) rather than historical distribution
 - Escalation rule is heuristic; not validated against historical outcomes
+- The EW tier is the 2025-12 reanalysis snapshot while the forecast starts 2026-11, so the integration combines the latest observable drought condition with a later window rather than a contemporaneous one
 
 ## Figures
 

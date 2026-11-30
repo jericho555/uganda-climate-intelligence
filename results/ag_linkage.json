@@ -29,44 +29,44 @@
   },
   "era5_modern_linkage": {
     "long_rains:SPI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": 0.285,
-      "pearson_p": 0.285,
-      "spearman_r": 0.224,
-      "spearman_p": 0.405,
-      "slope_pct_per_sd": 6.14,
-      "wet_minus_dry_yieldgap_pct": 12.28
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": 0.287,
+      "pearson_p": 0.263,
+      "spearman_r": 0.252,
+      "spearman_p": 0.328,
+      "slope_pct_per_sd": 6.0,
+      "wet_minus_dry_yieldgap_pct": 12.01
     },
     "long_rains:SPEI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": 0.256,
-      "pearson_p": 0.339,
-      "spearman_r": 0.188,
-      "spearman_p": 0.485,
-      "slope_pct_per_sd": 4.92,
-      "wet_minus_dry_yieldgap_pct": 9.84
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": 0.263,
+      "pearson_p": 0.307,
+      "spearman_r": 0.221,
+      "spearman_p": 0.395,
+      "slope_pct_per_sd": 5.1,
+      "wet_minus_dry_yieldgap_pct": 10.2
     },
     "bimodal:SPI3": {
-      "n": 16,
-      "years": "2008-2023",
+      "n": 17,
+      "years": "2008-2024",
       "pearson_r": 0.275,
-      "pearson_p": 0.302,
-      "spearman_r": 0.4,
-      "spearman_p": 0.125,
-      "slope_pct_per_sd": 9.24,
-      "wet_minus_dry_yieldgap_pct": 18.49
+      "pearson_p": 0.285,
+      "spearman_r": 0.365,
+      "spearman_p": 0.149,
+      "slope_pct_per_sd": 8.9,
+      "wet_minus_dry_yieldgap_pct": 17.8
     },
     "bimodal:SPEI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": 0.273,
-      "pearson_p": 0.306,
-      "spearman_r": 0.379,
-      "spearman_p": 0.147,
-      "slope_pct_per_sd": 8.49,
-      "wet_minus_dry_yieldgap_pct": 16.99
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": 0.257,
+      "pearson_p": 0.32,
+      "spearman_r": 0.392,
+      "spearman_p": 0.119,
+      "slope_pct_per_sd": 7.86,
+      "wet_minus_dry_yieldgap_pct": 15.72
     }
   },
   "worst_drought_years_vs_yield": {},
@@ -93,6 +93,12 @@
       "event": "UG-022",
       "year": 2020,
       "yield_anom_pct": -17.9,
+      "regions": "Northern"
+    },
+    {
+      "event": "UG-036",
+      "year": 2024,
+      "yield_anom_pct": -5.1,
       "regions": "Northern"
     }
   ]

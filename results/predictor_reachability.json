@@ -1,0 +1,61 @@
+{
+  "cell": {
+    "lat": 0.3476,
+    "lon": 32.5825,
+    "window": [
+      "2024-04-01",
+      "2024-04-07"
+    ]
+  },
+  "probes": [
+    {
+      "dataset": "CHIRPS v2.0 daily",
+      "path": "IRI Data Library",
+      "meta_http": 200,
+      "query_http": 200,
+      "bytes": 4840,
+      "n_numeric_in_preview": 0,
+      "host_reachable": true,
+      "reachable": false,
+      "working_form": "",
+      "note": "host live but anonymous point-CSV extraction not confirmed -- integration needs an OPeNDAP / bbox NetCDF download",
+      "preview": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-wid",
+      "status": "LIVE-NEEDS-DOWNLOAD"
+    },
+    {
+      "dataset": "SRTM 30 m elevation",
+      "path": "Open-Meteo elevation",
+      "http": 200,
+      "reachable": true,
+      "sample_elevation_m": 1174.0,
+      "note": "static per point; slope needs a grid",
+      "status": "REACHABLE"
+    },
+    {
+      "dataset": "ERA5-Land daily",
+      "path": "Copernicus CDS API",
+      "http": 404,
+      "reachable": false,
+      "needs_credentials": false,
+      "preview": "Not Found",
+      "status": "NOT-REACHABLE"
+    },
+    {
+      "dataset": "Copernicus CDSE (Sentinel-2 land)",
+      "path": "CDSE OAuth",
+      "reachable": true,
+      "note": "token acquired; same creds authorise land layers",
+      "status": "REACHABLE"
+    }
+  ],
+  "reachable_anonymous": [
+    "SRTM 30 m elevation",
+    "Copernicus CDSE (Sentinel-2 land)"
+  ],
+  "live_needs_download": [
+    "CHIRPS v2.0 daily"
+  ],
+  "cred_or_unavailable": [
+    "ERA5-Land daily"
+  ]
+}

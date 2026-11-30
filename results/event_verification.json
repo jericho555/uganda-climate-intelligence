@@ -1,0 +1,290 @@
+{
+  "leads": [
+    0,
+    3,
+    7,
+    14,
+    30
+  ],
+  "n_events_by_hazard": {
+    "Flood": 11,
+    "Landslide": 9,
+    "Drought": 2
+  },
+  "n_null_replicates": 200,
+  "alarm_budget": 0.05,
+  "cells": {
+    "All": {
+      "records": [
+        {
+          "lead_days": 0,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 0.9545454545454546,
+          "pod_null_mean": 0.9193181818181819,
+          "pod_null_lo": 0.8181818181818182,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.03522727272727266,
+          "far": 0.8882189239332097,
+          "csi": 0.032887554585152835
+        },
+        {
+          "lead_days": 3,
+          "detector": "Ensemble",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9456818181818182,
+          "pod_null_lo": 0.8636363636363636,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.05431818181818182,
+          "far": 0.8780148423005566,
+          "csi": 0.03450990683637318
+        },
+        {
+          "lead_days": 7,
+          "detector": "SeasonalESD",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9681818181818181,
+          "pod_null_lo": 0.9090909090909091,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.03181818181818186,
+          "far": 0.8622448979591837,
+          "csi": 0.03709254402397902
+        },
+        {
+          "lead_days": 14,
+          "detector": "SeasonalESD",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9902272727272728,
+          "pod_null_lo": 0.9545454545454546,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.009772727272727155,
+          "far": 0.8460111317254174,
+          "csi": 0.03813024003675204
+        },
+        {
+          "lead_days": 30,
+          "detector": "SeasonalESD",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9981818181818182,
+          "pod_null_lo": 0.9545454545454546,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0018181818181818299,
+          "far": 0.8024118738404453,
+          "csi": 0.041516421401422865
+        }
+      ],
+      "n_events": 22,
+      "beats_null_any_lead": false,
+      "max_pod_event": 1.0,
+      "max_pod_skill": 0.05431818181818182
+    },
+    "Flood": {
+      "records": [
+        {
+          "lead_days": 0,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9286363636363635,
+          "pod_null_lo": 0.8181818181818182,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.07136363636363652,
+          "far": 0.8882189239332097,
+          "csi": 0.032887554585152835
+        },
+        {
+          "lead_days": 3,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9559090909090909,
+          "pod_null_lo": 0.8181818181818182,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.04409090909090907,
+          "far": 0.8780148423005566,
+          "csi": 0.03450990683637318
+        },
+        {
+          "lead_days": 7,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.984090909090909,
+          "pod_null_lo": 0.9090909090909091,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.015909090909090984,
+          "far": 0.864100185528757,
+          "csi": 0.03657470977406067
+        },
+        {
+          "lead_days": 14,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9972727272727273,
+          "pod_null_lo": 0.9090909090909091,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0027272727272726893,
+          "far": 0.8450834879406308,
+          "csi": 0.03836875358989087
+        },
+        {
+          "lead_days": 30,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 1.0,
+          "pod_null_lo": 1.0,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0,
+          "far": 0.7973098330241187,
+          "csi": 0.04263414634146342
+        }
+      ],
+      "n_events": 11,
+      "beats_null_any_lead": false,
+      "max_pod_event": 1.0,
+      "max_pod_skill": 0.07136363636363652
+    },
+    "Landslide": {
+      "records": [
+        {
+          "lead_days": 0,
+          "detector": "SARIMAX",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.8900000000000001,
+          "pod_null_lo": 0.6666666666666666,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.10999999999999988,
+          "far": 0.849721706864564,
+          "csi": 0.04472049689440994
+        },
+        {
+          "lead_days": 3,
+          "detector": "StructuralTS",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9211111111111111,
+          "pod_null_lo": 0.7777777777777778,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0788888888888889,
+          "far": 0.8413729128014842,
+          "csi": 0.045346062052505964
+        },
+        {
+          "lead_days": 7,
+          "detector": "SeasonalESD",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9416666666666668,
+          "pod_null_lo": 0.7777777777777778,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.05833333333333324,
+          "far": 0.8622448979591837,
+          "csi": 0.03709254402397902
+        },
+        {
+          "lead_days": 14,
+          "detector": "SeasonalESD",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9794444444444446,
+          "pod_null_lo": 0.8888888888888888,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.020555555555555438,
+          "far": 0.8460111317254174,
+          "csi": 0.03813024003675204
+        },
+        {
+          "lead_days": 30,
+          "detector": "SeasonalESD",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 0.9955555555555555,
+          "pod_null_lo": 0.8888888888888888,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.004444444444444473,
+          "far": 0.8024118738404453,
+          "csi": 0.041516421401422865
+        }
+      ],
+      "n_events": 9,
+      "beats_null_any_lead": false,
+      "max_pod_event": 1.0,
+      "max_pod_skill": 0.10999999999999988
+    },
+    "Drought": {
+      "records": [
+        {
+          "lead_days": 0,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 1.0,
+          "pod_null_lo": 1.0,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0,
+          "far": 0.8882189239332097,
+          "csi": 0.032887554585152835
+        },
+        {
+          "lead_days": 3,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 1.0,
+          "pod_null_lo": 1.0,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0,
+          "far": 0.8780148423005566,
+          "csi": 0.03450990683637318
+        },
+        {
+          "lead_days": 7,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 1.0,
+          "pod_null_lo": 1.0,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0,
+          "far": 0.864100185528757,
+          "csi": 0.03657470977406067
+        },
+        {
+          "lead_days": 14,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 1.0,
+          "pod_null_lo": 1.0,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0,
+          "far": 0.8450834879406308,
+          "csi": 0.03836875358989087
+        },
+        {
+          "lead_days": 30,
+          "detector": "Zscore(max)",
+          "scale": "daily",
+          "pod_event": 1.0,
+          "pod_null_mean": 1.0,
+          "pod_null_lo": 1.0,
+          "pod_null_hi": 1.0,
+          "pod_skill": 0.0,
+          "far": 0.7973098330241187,
+          "csi": 0.04263414634146342
+        }
+      ],
+      "n_events": 2,
+      "beats_null_any_lead": false,
+      "max_pod_event": 1.0,
+      "max_pod_skill": 0.0
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "rows_total": 93504,
-  "labelled_positive_config": 10813,
-  "labelled_positive_cod": 10517,
-  "rows_whose_label_would_change": 1036,
-  "positives_lost": 666,
+  "rows_total": 107393,
+  "labelled_positive_config": 12967,
+  "labelled_positive_cod": 12351,
+  "rows_whose_label_would_change": 1356,
+  "positives_lost": 986,
   "positives_gained": 370,
-  "share_of_current_positives_lost": 0.06159,
+  "share_of_current_positives_lost": 0.07604,
   "max_shift_in_districts_affected": 1,
   "agreement_with_persisted_label_event": 1.0,
   "sites_whose_region_label_differs": [
@@ -120,7 +120,7 @@
       "days_config": 644,
       "days_cod": 736,
       "affected_config": 5,
-      "affected_cod": 6
+      "affected_cod": 5
     },
     {
       "event_id": "UG-017",
@@ -130,8 +130,8 @@
       ],
       "days_config": 105,
       "days_cod": 120,
-      "affected_config": 1,
-      "affected_cod": 1
+      "affected_config": 0,
+      "affected_cod": 0
     },
     {
       "event_id": "UG-019",
@@ -233,6 +233,26 @@
       "days_cod": 33,
       "affected_config": 0,
       "affected_cod": 0
+    },
+    {
+      "event_id": "UG-034",
+      "regions_config": [
+        "Western"
+      ],
+      "days_config": 45,
+      "days_cod": 54,
+      "affected_config": 1,
+      "affected_cod": 1
+    },
+    {
+      "event_id": "UG-036",
+      "regions_config": [
+        "Northern"
+      ],
+      "days_config": 1464,
+      "days_cod": 1098,
+      "affected_config": 4,
+      "affected_cod": 3
     }
   ],
   "note": "Measured on persisted artefacts only. No committed result was re-derived: the published numbers were produced with the region labels as registered in src/config.py."

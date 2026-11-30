@@ -1,64 +1,64 @@
 {
-  "surrogate_holdout_auc": 0.9172642093294376,
+  "surrogate_holdout_auc": 0.8980784861003215,
   "n_train": 18000,
   "top_shap": [
     {
       "variable": "temperature_2m_max",
-      "shap_mean_abs": 0.10752297302254929
+      "shap_mean_abs": 0.11212351784011176
     },
     {
       "variable": "temperature_2m_mean",
-      "shap_mean_abs": 0.0961313308819505
+      "shap_mean_abs": 0.10395187357051486
     },
     {
       "variable": "relative_humidity_2m_mean",
-      "shap_mean_abs": 0.09401393138905496
-    },
-    {
-      "variable": "pressure_msl_mean",
-      "shap_mean_abs": 0.038443945876711134
+      "shap_mean_abs": 0.08910454995411769
     },
     {
       "variable": "wind_speed_10m_max",
-      "shap_mean_abs": 0.03631288028270903
+      "shap_mean_abs": 0.04371985521463358
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "shap_mean_abs": 0.02639522341435699
     }
   ],
   "top_perm": [
     {
       "variable": "temperature_2m_max",
-      "perm_importance": 0.2594552753076046,
-      "perm_std": 0.006651295903838834
+      "perm_importance": 0.22956156814547574,
+      "perm_std": 0.015249417848570814
     },
     {
       "variable": "relative_humidity_2m_mean",
-      "perm_importance": 0.18269013433247835,
-      "perm_std": 0.011021307091060605
+      "perm_importance": 0.14072684346809528,
+      "perm_std": 0.018716748049627054
     },
     {
       "variable": "temperature_2m_mean",
-      "perm_importance": 0.17333573609134012,
-      "perm_std": 0.012779665291385994
+      "perm_importance": 0.1093918854072748,
+      "perm_std": 0.01747744115559823
     },
     {
       "variable": "wind_speed_10m_max",
-      "perm_importance": 0.07569458036751478,
-      "perm_std": 0.009120337470714283
+      "perm_importance": 0.04718606676312233,
+      "perm_std": 0.008747695307385905
     },
     {
       "variable": "et0_fao_evapotranspiration",
-      "perm_importance": 0.06421873525978075,
-      "perm_std": 0.0041712204785986865
+      "perm_importance": 0.027930313631269486,
+      "perm_std": 0.008259278031720899
     }
   ],
   "corr_with_score": {
-    "temperature_2m_max": 0.035,
-    "temperature_2m_min": 0.003,
-    "temperature_2m_mean": -0.011,
-    "precipitation_sum": 0.155,
-    "relative_humidity_2m_mean": -0.107,
-    "wind_speed_10m_max": 0.113,
-    "pressure_msl_mean": 0.093,
-    "shortwave_radiation_sum": -0.105,
-    "et0_fao_evapotranspiration": -0.019
+    "temperature_2m_max": 0.05,
+    "temperature_2m_min": 0.001,
+    "temperature_2m_mean": 0.007,
+    "precipitation_sum": 0.149,
+    "relative_humidity_2m_mean": -0.115,
+    "wind_speed_10m_max": 0.12,
+    "pressure_msl_mean": 0.077,
+    "shortwave_radiation_sum": -0.094,
+    "et0_fao_evapotranspiration": -0.005
   }
 }

@@ -8,43 +8,43 @@
   },
   "construction": "district-month UCASI recombination of the validated daily anomaly stream; forward carry = persistence rule",
   "band_counts": {
-    "Low": 1467,
-    "Moderate": 704,
-    "High": 593,
-    "Extreme": 308
+    "Low": 1717,
+    "Moderate": 758,
+    "High": 702,
+    "Extreme": 351
   },
   "skill_vs_event_months": {
-    "n_district_months": 3072,
-    "n_event_months": 378,
-    "k_selected": 378,
-    "auc": 0.55,
-    "auc_null_mean": 0.501,
-    "recall_at_k": 0.111,
-    "recall_null_mean": 0.122,
-    "recall_null_p95": 0.148
+    "n_district_months": 3528,
+    "n_event_months": 481,
+    "k_selected": 481,
+    "auc": 0.549,
+    "auc_null_mean": 0.5,
+    "recall_at_k": 0.127,
+    "recall_null_mean": 0.137,
+    "recall_null_p95": 0.162
   },
   "persistence": {
-    "lag1_mean_tau": 0.291,
-    "lag1_min": 0.134,
-    "lag1_max": 0.448,
-    "pooled_lag1_r": 0.349,
-    "n_districts": 16
+    "lag1_mean_tau": 0.383,
+    "lag1_min": 0.181,
+    "lag1_max": 1.0,
+    "pooled_lag1_r": 0.325,
+    "n_districts": 19
   },
   "carry_uncertainty": {
     "all_district_months": {
-      "n_transitions": 3056,
-      "median_abs_change": 8.2,
-      "p80_abs_change": 32.3,
-      "p95_abs_change": 44.8,
-      "q10_signed": -33.0,
-      "q90_signed": 31.6
+      "n_transitions": 3509,
+      "median_abs_change": 8.1,
+      "p80_abs_change": 32.6,
+      "p95_abs_change": 45.6,
+      "q10_signed": -32.8,
+      "q90_signed": 32.3
     },
     "from_high_or_extreme": {
-      "n_transitions": 900,
+      "n_transitions": 1038,
       "median_abs_change": 23.7,
-      "p80_abs_change": 38.6,
-      "p95_abs_change": 48.1,
-      "q10_signed": -42.9,
+      "p80_abs_change": 38.8,
+      "p95_abs_change": 49.1,
+      "q10_signed": -44.0,
       "q90_signed": 7.8
     },
     "reading": "carrying the current score forward one month, 80% of observed transitions moved it by at most the p80 value below; that is the width of the nowcast, not a model fit"
@@ -65,439 +65,478 @@
       "spatial_coherence"
     ],
     "ridge_alpha": 1.0,
-    "n_transitions": 3056,
+    "n_transitions": 3509,
     "n_calibration": 2096,
-    "n_test": 960,
+    "n_test": 1413,
     "test_years": [
       2019,
-      2023
+      2025
     ],
     "models": {
       "persistence": {
-        "rmse_calibration": 20.64,
-        "rmse_test": 23.09,
-        "mae_test": 16.9,
+        "rmse_calibration": 20.8,
+        "rmse_test": 23.16,
+        "mae_test": 16.5,
         "level_90": {
           "alpha": 0.1,
-          "conformal_quantile": 39.3,
-          "mean_width": 69.8,
-          "coverage_test": 0.886,
+          "conformal_quantile": 39.1,
+          "mean_width": 70.6,
+          "coverage_test": 0.869,
           "coverage_by_starting_band": {
             "Low": {
-              "n": 378,
-              "coverage": 0.884
+              "n": 629,
+              "coverage": 0.873
             },
             "Moderate": {
-              "n": 190,
-              "coverage": 0.937
+              "n": 265,
+              "coverage": 0.928
             },
             "High": {
-              "n": 249,
-              "coverage": 0.9
+              "n": 346,
+              "coverage": 0.91
             },
             "Extreme": {
-              "n": 143,
-              "coverage": 0.804
+              "n": 173,
+              "coverage": 0.682
             }
           }
         },
         "level_80": {
           "alpha": 0.2,
-          "conformal_quantile": 30.3,
-          "mean_width": 56.7,
-          "coverage_test": 0.716,
+          "conformal_quantile": 30.7,
+          "mean_width": 58.0,
+          "coverage_test": 0.735,
           "coverage_by_starting_band": {
             "Low": {
-              "n": 378,
-              "coverage": 0.78
+              "n": 629,
+              "coverage": 0.795
             },
             "Moderate": {
-              "n": 190,
-              "coverage": 0.732
+              "n": 265,
+              "coverage": 0.766
             },
             "High": {
-              "n": 249,
-              "coverage": 0.598
+              "n": 346,
+              "coverage": 0.665
             },
             "Extreme": {
-              "n": 143,
-              "coverage": 0.727
+              "n": 173,
+              "coverage": 0.607
             }
           }
         }
       },
       "ridge": {
-        "rmse_calibration": 16.26,
-        "rmse_test": 19.12,
-        "mae_test": 15.41,
+        "rmse_calibration": 16.38,
+        "rmse_test": 19.0,
+        "mae_test": 15.3,
         "largest_standardised_coefficients": [
           [
             "anomaly_rate",
-            16.83
-          ],
-          [
-            "anomaly_days",
-            -11.82
+            16.33
           ],
           [
             "F",
-            -10.19
+            -14.18
           ],
           [
-            "I",
-            6.47
+            "anomaly_days",
+            -12.43
+          ],
+          [
+            "D",
+            8.45
           ]
         ],
         "level_90": {
           "alpha": 0.1,
-          "conformal_quantile": 29.0,
-          "mean_width": 58.0,
-          "coverage_test": 0.829,
+          "conformal_quantile": 29.1,
+          "mean_width": 58.2,
+          "coverage_test": 0.841,
           "coverage_by_starting_band": {
             "Low": {
-              "n": 378,
-              "coverage": 0.849
-            },
-            "Moderate": {
-              "n": 190,
-              "coverage": 0.747
-            },
-            "High": {
-              "n": 249,
+              "n": 629,
               "coverage": 0.847
             },
+            "Moderate": {
+              "n": 265,
+              "coverage": 0.789
+            },
+            "High": {
+              "n": 346,
+              "coverage": 0.841
+            },
             "Extreme": {
-              "n": 143,
-              "coverage": 0.853
+              "n": 173,
+              "coverage": 0.896
             }
           }
         },
         "level_80": {
           "alpha": 0.2,
-          "conformal_quantile": 20.9,
-          "mean_width": 41.7,
-          "coverage_test": 0.686,
+          "conformal_quantile": 21.6,
+          "mean_width": 43.2,
+          "coverage_test": 0.706,
           "coverage_by_starting_band": {
             "Low": {
-              "n": 378,
-              "coverage": 0.775
+              "n": 629,
+              "coverage": 0.781
             },
             "Moderate": {
-              "n": 190,
-              "coverage": 0.632
+              "n": 265,
+              "coverage": 0.66
             },
             "High": {
-              "n": 249,
-              "coverage": 0.647
+              "n": 346,
+              "coverage": 0.656
             },
             "Extreme": {
-              "n": 143,
-              "coverage": 0.594
+              "n": 173,
+              "coverage": 0.601
             }
           }
         }
       }
     },
-    "verdict": "the fitted carry model reaches test RMSE 19.12 against 23.09 for plain persistence, so its point forecast is the better one; yet its conformal band covers only 0.829 of held-out transitions against 0.886 for the persistence band at the same nominal 90%: a chronological split breaks the exchangeability the coverage guarantee assumes, so the measured shortfall is reported rather than smoothed. The wider persistence band is the conservative interval to quote",
+    "verdict": "the fitted carry model reaches test RMSE 19.0 against 23.16 for plain persistence, so its point forecast is the better one; yet its conformal band covers only 0.841 of held-out transitions against 0.869 for the persistence band at the same nominal 90%: a chronological split breaks the exchangeability the coverage guarantee assumes, so the measured shortfall is reported rather than smoothed. The wider persistence band is the conservative interval to quote",
     "latest_forward_intervals": [
       {
-        "location": "Mbale",
+        "location": "Soroti",
         "region": "Eastern",
-        "as_of": "2023-12",
-        "risk_now": 78.0,
-        "band": "High",
-        "next_point": 78.0,
-        "next_ridge": 58.8,
-        "pi80_lo": 47.7,
+        "as_of": "2025-12",
+        "risk_now": 92.3,
+        "band": "Extreme",
+        "next_point": 92.3,
+        "next_ridge": 68.3,
+        "pi80_lo": 61.6,
         "pi80_hi": 100.0,
-        "pi90_lo": 38.7,
+        "pi90_lo": 53.2,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Lira",
+        "region": "Northern",
+        "as_of": "2025-12",
+        "risk_now": 91.5,
+        "band": "Extreme",
+        "next_point": 91.5,
+        "next_ridge": 66.9,
+        "pi80_lo": 60.8,
+        "pi80_hi": 100.0,
+        "pi90_lo": 52.4,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Luweero",
+        "region": "Central",
+        "as_of": "2025-12",
+        "risk_now": 91.5,
+        "band": "Extreme",
+        "next_point": 91.5,
+        "next_ridge": 65.9,
+        "pi80_lo": 60.8,
+        "pi80_hi": 100.0,
+        "pi90_lo": 52.4,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Kumi",
+        "region": "Eastern",
+        "as_of": "2025-12",
+        "risk_now": 91.4,
+        "band": "Extreme",
+        "next_point": 91.4,
+        "next_ridge": 66.8,
+        "pi80_lo": 60.7,
+        "pi80_hi": 100.0,
+        "pi90_lo": 52.3,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Tororo",
+        "region": "Eastern",
+        "as_of": "2025-12",
+        "risk_now": 91.4,
+        "band": "Extreme",
+        "next_point": 91.4,
+        "next_ridge": 65.2,
+        "pi80_lo": 60.7,
+        "pi80_hi": 100.0,
+        "pi90_lo": 52.3,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Jinja",
+        "region": "Eastern",
+        "as_of": "2025-12",
+        "risk_now": 89.3,
+        "band": "Extreme",
+        "next_point": 89.3,
+        "next_ridge": 62.5,
+        "pi80_lo": 58.6,
+        "pi80_hi": 100.0,
+        "pi90_lo": 50.2,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Wakiso",
+        "region": "Central",
+        "as_of": "2025-12",
+        "risk_now": 88.6,
+        "band": "Extreme",
+        "next_point": 88.6,
+        "next_ridge": 61.8,
+        "pi80_lo": 57.9,
+        "pi80_hi": 100.0,
+        "pi90_lo": 49.5,
         "pi90_hi": 100.0
       },
       {
         "location": "Gulu",
         "region": "Northern",
-        "as_of": "2023-12",
-        "risk_now": 49.5,
-        "band": "Moderate",
-        "next_point": 49.5,
-        "next_ridge": 48.4,
-        "pi80_lo": 19.2,
-        "pi80_hi": 79.8,
-        "pi90_lo": 10.2,
-        "pi90_hi": 88.8
-      },
-      {
-        "location": "Lira",
-        "region": "Northern",
-        "as_of": "2023-12",
-        "risk_now": 46.9,
-        "band": "Moderate",
-        "next_point": 46.9,
-        "next_ridge": 48.6,
-        "pi80_lo": 16.6,
-        "pi80_hi": 77.2,
-        "pi90_lo": 7.6,
-        "pi90_hi": 86.2
-      },
-      {
-        "location": "Arua",
-        "region": "Northern",
-        "as_of": "2023-12",
-        "risk_now": 44.1,
-        "band": "Moderate",
-        "next_point": 44.1,
-        "next_ridge": 49.1,
-        "pi80_lo": 13.8,
-        "pi80_hi": 74.4,
-        "pi90_lo": 4.8,
-        "pi90_hi": 83.4
-      },
-      {
-        "location": "Jinja",
-        "region": "Eastern",
-        "as_of": "2023-12",
-        "risk_now": 44.1,
-        "band": "Moderate",
-        "next_point": 44.1,
-        "next_ridge": 49.1,
-        "pi80_lo": 13.8,
-        "pi80_hi": 74.4,
-        "pi90_lo": 4.8,
-        "pi90_hi": 83.4
-      },
-      {
-        "location": "Masindi",
-        "region": "Northern",
-        "as_of": "2023-12",
-        "risk_now": 44.1,
-        "band": "Moderate",
-        "next_point": 44.1,
-        "next_ridge": 49.1,
-        "pi80_lo": 13.8,
-        "pi80_hi": 74.4,
-        "pi90_lo": 4.8,
-        "pi90_hi": 83.4
-      },
-      {
-        "location": "Kampala",
-        "region": "Central",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
-      },
-      {
-        "location": "Kumi",
-        "region": "Eastern",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
-      },
-      {
-        "location": "Luweero",
-        "region": "Central",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
-      },
-      {
-        "location": "Mbarara",
-        "region": "Western",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
+        "as_of": "2025-12",
+        "risk_now": 87.6,
+        "band": "Extreme",
+        "next_point": 87.6,
+        "next_ridge": 59.9,
+        "pi80_lo": 56.9,
+        "pi80_hi": 100.0,
+        "pi90_lo": 48.5,
+        "pi90_hi": 100.0
       },
       {
         "location": "Mityana",
         "region": "Central",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
+        "as_of": "2025-12",
+        "risk_now": 86.7,
+        "band": "Extreme",
+        "next_point": 86.7,
+        "next_ridge": 59.5,
+        "pi80_lo": 56.0,
+        "pi80_hi": 100.0,
+        "pi90_lo": 47.6,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Mbale",
+        "region": "Eastern",
+        "as_of": "2025-12",
+        "risk_now": 86.6,
+        "band": "Extreme",
+        "next_point": 86.6,
+        "next_ridge": 62.3,
+        "pi80_lo": 55.9,
+        "pi80_hi": 100.0,
+        "pi90_lo": 47.5,
+        "pi90_hi": 100.0
       },
       {
         "location": "Mukono",
         "region": "Central",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
+        "as_of": "2025-12",
+        "risk_now": 86.4,
+        "band": "Extreme",
+        "next_point": 86.4,
+        "next_ridge": 62.1,
+        "pi80_lo": 55.7,
+        "pi80_hi": 100.0,
+        "pi90_lo": 47.3,
+        "pi90_hi": 100.0
       },
       {
-        "location": "Soroti",
-        "region": "Eastern",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
-      },
-      {
-        "location": "Tororo",
-        "region": "Eastern",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
-      },
-      {
-        "location": "Wakiso",
+        "location": "Kampala",
         "region": "Central",
-        "as_of": "2023-12",
-        "risk_now": 41.2,
-        "band": "Low",
-        "next_point": 41.2,
-        "next_ridge": 49.6,
-        "pi80_lo": 10.9,
-        "pi80_hi": 71.5,
-        "pi90_lo": 1.9,
-        "pi90_hi": 80.5
+        "as_of": "2025-12",
+        "risk_now": 85.8,
+        "band": "Extreme",
+        "next_point": 85.8,
+        "next_ridge": 61.4,
+        "pi80_lo": 55.1,
+        "pi80_hi": 100.0,
+        "pi90_lo": 46.7,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Masindi",
+        "region": "Northern",
+        "as_of": "2025-12",
+        "risk_now": 85.3,
+        "band": "Extreme",
+        "next_point": 85.3,
+        "next_ridge": 57.5,
+        "pi80_lo": 54.6,
+        "pi80_hi": 100.0,
+        "pi90_lo": 46.2,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Arua",
+        "region": "Northern",
+        "as_of": "2025-12",
+        "risk_now": 81.5,
+        "band": "High",
+        "next_point": 81.5,
+        "next_ridge": 56.7,
+        "pi80_lo": 50.8,
+        "pi80_hi": 100.0,
+        "pi90_lo": 42.4,
+        "pi90_hi": 100.0
       },
       {
         "location": "FortPortal",
         "region": "Western",
-        "as_of": "2023-12",
-        "risk_now": 38.7,
+        "as_of": "2025-12",
+        "risk_now": 76.0,
+        "band": "High",
+        "next_point": 76.0,
+        "next_ridge": 52.4,
+        "pi80_lo": 45.3,
+        "pi80_hi": 100.0,
+        "pi90_lo": 36.9,
+        "pi90_hi": 100.0
+      },
+      {
+        "location": "Mbarara",
+        "region": "Western",
+        "as_of": "2025-12",
+        "risk_now": 46.8,
+        "band": "Moderate",
+        "next_point": 46.8,
+        "next_ridge": 48.4,
+        "pi80_lo": 16.1,
+        "pi80_hi": 77.5,
+        "pi90_lo": 7.7,
+        "pi90_hi": 85.9
+      },
+      {
+        "location": "Hoima",
+        "region": "Western",
+        "as_of": "2025-12",
+        "risk_now": 37.4,
         "band": "Low",
-        "next_point": 38.7,
-        "next_ridge": 49.8,
-        "pi80_lo": 8.4,
-        "pi80_hi": 69.0,
+        "next_point": 37.4,
+        "next_ridge": 46.8,
+        "pi80_lo": 6.7,
+        "pi80_hi": 68.1,
         "pi90_lo": 0.0,
-        "pi90_hi": 78.0
+        "pi90_hi": 76.5
+      },
+      {
+        "location": "Kabale",
+        "region": "Western",
+        "as_of": "2025-12",
+        "risk_now": 37.4,
+        "band": "Low",
+        "next_point": 37.4,
+        "next_ridge": 46.8,
+        "pi80_lo": 6.7,
+        "pi80_hi": 68.1,
+        "pi90_lo": 0.0,
+        "pi90_hi": 76.5
+      },
+      {
+        "location": "Kasese",
+        "region": "Western",
+        "as_of": "2025-12",
+        "risk_now": 37.4,
+        "band": "Low",
+        "next_point": 37.4,
+        "next_ridge": 46.8,
+        "pi80_lo": 6.7,
+        "pi80_hi": 68.1,
+        "pi90_lo": 0.0,
+        "pi90_hi": 76.5
       }
     ]
   },
   "latest_nowcast_top8": [
     {
-      "location": "Mbale",
+      "location": "Soroti",
       "region": "Eastern",
-      "year": 2023,
+      "year": 2025,
       "month": 12,
-      "risk": 78.0,
-      "band": "High",
-      "anomaly_days": 7,
-      "longest_run": 7,
-      "max_concurrent_vars": 2
-    },
-    {
-      "location": "Gulu",
-      "region": "Northern",
-      "year": 2023,
-      "month": 12,
-      "risk": 49.5,
-      "band": "Moderate",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 5
+      "risk": 92.3,
+      "band": "Extreme",
+      "anomaly_days": 12,
+      "longest_run": 12,
+      "max_concurrent_vars": 7
     },
     {
       "location": "Lira",
       "region": "Northern",
-      "year": 2023,
+      "year": 2025,
       "month": 12,
-      "risk": 46.9,
-      "band": "Moderate",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 4
+      "risk": 91.5,
+      "band": "Extreme",
+      "anomaly_days": 11,
+      "longest_run": 11,
+      "max_concurrent_vars": 7
     },
     {
-      "location": "Jinja",
+      "location": "Luweero",
+      "region": "Central",
+      "year": 2025,
+      "month": 12,
+      "risk": 91.5,
+      "band": "Extreme",
+      "anomaly_days": 13,
+      "longest_run": 13,
+      "max_concurrent_vars": 6
+    },
+    {
+      "location": "Tororo",
       "region": "Eastern",
-      "year": 2023,
+      "year": 2025,
       "month": 12,
-      "risk": 44.1,
-      "band": "Moderate",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 3
-    },
-    {
-      "location": "Masindi",
-      "region": "Northern",
-      "year": 2023,
-      "month": 12,
-      "risk": 44.1,
-      "band": "Moderate",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 3
-    },
-    {
-      "location": "Arua",
-      "region": "Northern",
-      "year": 2023,
-      "month": 12,
-      "risk": 44.1,
-      "band": "Moderate",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 3
+      "risk": 91.4,
+      "band": "Extreme",
+      "anomaly_days": 12,
+      "longest_run": 11,
+      "max_concurrent_vars": 6
     },
     {
       "location": "Kumi",
       "region": "Eastern",
-      "year": 2023,
+      "year": 2025,
       "month": 12,
-      "risk": 41.2,
-      "band": "Low",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 2
+      "risk": 91.4,
+      "band": "Extreme",
+      "anomaly_days": 11,
+      "longest_run": 11,
+      "max_concurrent_vars": 7
     },
     {
-      "location": "Kampala",
-      "region": "Central",
-      "year": 2023,
+      "location": "Jinja",
+      "region": "Eastern",
+      "year": 2025,
       "month": 12,
-      "risk": 41.2,
-      "band": "Low",
-      "anomaly_days": 0,
-      "longest_run": 0,
-      "max_concurrent_vars": 2
+      "risk": 89.3,
+      "band": "Extreme",
+      "anomaly_days": 11,
+      "longest_run": 11,
+      "max_concurrent_vars": 5
+    },
+    {
+      "location": "Wakiso",
+      "region": "Central",
+      "year": 2025,
+      "month": 12,
+      "risk": 88.6,
+      "band": "Extreme",
+      "anomaly_days": 11,
+      "longest_run": 11,
+      "max_concurrent_vars": 6
+    },
+    {
+      "location": "Gulu",
+      "region": "Northern",
+      "year": 2025,
+      "month": 12,
+      "risk": 87.6,
+      "band": "Extreme",
+      "anomaly_days": 9,
+      "longest_run": 9,
+      "max_concurrent_vars": 5
     }
   ],
   "note": "This is a monitoring/prioritisation NOWCAST. The forward-lead skill equals the measured lag-1 persistence; it is NOT a causal forecast. Predictive skill requires coupling exposure, soil moisture and impact data that a weather-only feature space omits."

@@ -1,8 +1,8 @@
 {
-  "moran_global_I": -0.16235872022270123,
-  "moran_z": -1.0174772981724667,
-  "moran_p": 0.2839,
-  "n_districts": 16,
+  "moran_global_I": -0.1125085716156397,
+  "moran_z": -0.545744605819326,
+  "moran_p": 0.5742,
+  "n_districts": 19,
   "hotspots": [
     "Mbale"
   ],
@@ -11,27 +11,27 @@
     {
       "location": "Mbale",
       "region": "Eastern",
-      "anomaly_rate": 0.10557837097878166
+      "anomaly_rate": 0.11300380228136882
+    },
+    {
+      "location": "Mbarara",
+      "region": "Western",
+      "anomaly_rate": 0.060988593155893535
     },
     {
       "location": "Luweero",
       "region": "Central",
-      "anomaly_rate": 0.058008213552361396
+      "anomaly_rate": 0.06007604562737642
     },
     {
-      "location": "Mityana",
-      "region": "Central",
-      "anomaly_rate": 0.05783709787816564
-    },
-    {
-      "location": "Lira",
-      "region": "Northern",
-      "anomaly_rate": 0.0568104038329911
+      "location": "FortPortal",
+      "region": "Western",
+      "anomaly_rate": 0.05581749049429658
     },
     {
       "location": "Wakiso",
       "region": "Central",
-      "anomaly_rate": 0.055441478439425054
+      "anomaly_rate": 0.05490494296577947
     }
   ]
 }

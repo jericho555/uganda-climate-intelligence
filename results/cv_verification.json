@@ -1,0 +1,49 @@
+{
+  "lead_days": 7,
+  "n_bootstrap": 2000,
+  "blocked_split": {
+    "n_train_rows": 64288,
+    "n_test_rows": 43105,
+    "train_min": "2008-01-01",
+    "train_max": "2018-12-31",
+    "test_min": "2019-01-01",
+    "test_max": "2025-12-31",
+    "train_years": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "strictly_forward": true,
+    "overlap_days": 0,
+    "design": "blocked forward-chaining (train window entirely precedes test)"
+  },
+  "register": {
+    "events_in_register": 38,
+    "events_in_test_window": 22,
+    "median_window_days": 142.0,
+    "min_window_days": 30,
+    "max_window_days": 1492
+  },
+  "null": {
+    "mean": 0.9731818181818183,
+    "lo": 0.9090909090909091,
+    "hi": 1.0
+  },
+  "best_detector": "SeasonalESD",
+  "best_pod": 1.0,
+  "best_boot_ci": [
+    1.0,
+    1.0
+  ],
+  "any_separates_from_null": 0,
+  "any_ci_excludes_chance": 21,
+  "verdict": "no detector's cluster-bootstrap event-PoD CI clears the size-matched null band, so the register cannot certify detection skill at n=22 events"
+}

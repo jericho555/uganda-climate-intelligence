@@ -44,64 +44,64 @@
   },
   "era5_modern_linkage": {
     "long_rains:SPI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": -0.382,
-      "pearson_p": 0.144,
-      "spearman_r": -0.376,
-      "spearman_p": 0.151,
-      "slope_pct_per_sd": -14.51,
-      "wet_minus_dry_yieldgap_pct": -29.03
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": -0.391,
+      "pearson_p": 0.121,
+      "spearman_r": -0.392,
+      "spearman_p": 0.119,
+      "slope_pct_per_sd": -14.81,
+      "wet_minus_dry_yieldgap_pct": -29.62
     },
     "long_rains:SPEI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": -0.334,
-      "pearson_p": 0.206,
-      "spearman_r": -0.332,
-      "spearman_p": 0.208,
-      "slope_pct_per_sd": -11.3,
-      "wet_minus_dry_yieldgap_pct": -22.6
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": -0.354,
+      "pearson_p": 0.164,
+      "spearman_r": -0.363,
+      "spearman_p": 0.152,
+      "slope_pct_per_sd": -12.44,
+      "wet_minus_dry_yieldgap_pct": -24.88
     },
     "bimodal:SPI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": -0.47,
-      "pearson_p": 0.0662,
-      "spearman_r": -0.526,
-      "spearman_p": 0.0362,
-      "slope_pct_per_sd": -27.78,
-      "wet_minus_dry_yieldgap_pct": -55.56
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": -0.485,
+      "pearson_p": 0.0484,
+      "spearman_r": -0.529,
+      "spearman_p": 0.0289,
+      "slope_pct_per_sd": -28.5,
+      "wet_minus_dry_yieldgap_pct": -56.99
     },
     "bimodal:SPEI3": {
-      "n": 16,
-      "years": "2008-2023",
-      "pearson_r": -0.495,
-      "pearson_p": 0.0513,
-      "spearman_r": -0.588,
-      "spearman_p": 0.0165,
-      "slope_pct_per_sd": -27.09,
-      "wet_minus_dry_yieldgap_pct": -54.19
+      "n": 17,
+      "years": "2008-2024",
+      "pearson_r": -0.518,
+      "pearson_p": 0.0332,
+      "spearman_r": -0.627,
+      "spearman_p": 0.00701,
+      "slope_pct_per_sd": -28.77,
+      "wet_minus_dry_yieldgap_pct": -57.53
     },
     "annual:SPI3": {
-      "n": 15,
-      "years": "2009-2023",
-      "pearson_r": -0.579,
-      "pearson_p": 0.0236,
-      "spearman_r": -0.614,
-      "spearman_p": 0.0148,
-      "slope_pct_per_sd": -35.85,
-      "wet_minus_dry_yieldgap_pct": -71.69
+      "n": 16,
+      "years": "2009-2024",
+      "pearson_r": -0.584,
+      "pearson_p": 0.0175,
+      "spearman_r": -0.641,
+      "spearman_p": 0.00743,
+      "slope_pct_per_sd": -36.37,
+      "wet_minus_dry_yieldgap_pct": -72.73
     },
     "annual:SPEI3": {
-      "n": 15,
-      "years": "2009-2023",
-      "pearson_r": -0.624,
-      "pearson_p": 0.013,
-      "spearman_r": -0.668,
-      "spearman_p": 0.00651,
-      "slope_pct_per_sd": -36.04,
-      "wet_minus_dry_yieldgap_pct": -72.08
+      "n": 16,
+      "years": "2009-2024",
+      "pearson_r": -0.636,
+      "pearson_p": 0.00811,
+      "spearman_r": -0.682,
+      "spearman_p": 0.00359,
+      "slope_pct_per_sd": -36.87,
+      "wet_minus_dry_yieldgap_pct": -73.75
     }
   },
   "drought_events_coffee_anomaly": [
@@ -127,6 +127,12 @@
       "event": "UG-022",
       "year": 2020,
       "coffee_anom_pct": 32.5,
+      "regions": "Northern"
+    },
+    {
+      "event": "UG-036",
+      "year": 2024,
+      "coffee_anom_pct": 38.6,
       "regions": "Northern"
     }
   ],

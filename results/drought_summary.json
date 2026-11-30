@@ -3,8 +3,8 @@
   "spi_months": 4663,
   "spi_record_start": "1926-01-01",
   "spi_record_end": "2026-01-01",
-  "spei_locations": 16,
-  "spei_months": 3072,
+  "spei_locations": 19,
+  "spei_months": 3528,
   "index_validation": {
     "meteostat_SPI1": {
       "n": 4304,
@@ -35,32 +35,80 @@
       "max": 3.25
     },
     "era5_SPI3": {
-      "n": 3040,
+      "n": 3424,
       "mean": -0.001,
       "sd": 1.0,
       "min": -3.01,
-      "max": 2.68
+      "max": 2.86
     },
     "era5_SPI6": {
-      "n": 2992,
+      "n": 3376,
       "mean": -0.0,
       "sd": 1.0,
-      "min": -3.09,
-      "max": 2.83
+      "min": -3.3,
+      "max": 2.94
     },
     "era5_SPEI3": {
-      "n": 3040,
-      "mean": -0.012,
-      "sd": 1.12,
+      "n": 3424,
+      "mean": -0.013,
+      "sd": 1.104,
       "min": -4.75,
       "max": 4.75
     },
     "era5_SPEI6": {
-      "n": 2992,
-      "mean": -0.027,
-      "sd": 1.157,
+      "n": 3376,
+      "mean": -0.018,
+      "sd": 1.119,
       "min": -4.75,
       "max": 4.75
+    }
+  },
+  "index_saturation": {
+    "clip": 1e-06,
+    "bound": 4.753,
+    "meteostat": {
+      "SPI1": {
+        "n": 4304,
+        "at_bound": 0,
+        "share": 0.0
+      },
+      "SPI3": {
+        "n": 4266,
+        "at_bound": 0,
+        "share": 0.0
+      },
+      "SPI6": {
+        "n": 4245,
+        "at_bound": 3,
+        "share": 0.0007
+      },
+      "SPI12": {
+        "n": 4203,
+        "at_bound": 6,
+        "share": 0.0014
+      }
+    },
+    "era5": {
+      "SPI3": {
+        "n": 3424,
+        "at_bound": 0,
+        "share": 0.0
+      },
+      "SPI6": {
+        "n": 3376,
+        "at_bound": 0,
+        "share": 0.0
+      },
+      "SPEI3": {
+        "n": 3424,
+        "at_bound": 42,
+        "share": 0.0123
+      },
+      "SPEI6": {
+        "n": 3376,
+        "at_bound": 43,
+        "share": 0.0127
+      }
     }
   },
   "worst_century_droughts": [
@@ -163,44 +211,63 @@
       "extreme_freq": 0.021
     }
   ],
-  "register_droughts_checked": 4,
-  "register_droughts_with_spei_le_minus1": 3,
+  "register_droughts_checked": 5,
+  "register_droughts_with_spei_le_minus1": 4,
+  "register_drought_criterion": "min SPEI3 <= -1 or min SPI6 <= -1 inside the register region-window",
+  "register_droughts_matched": [
+    "UG-003",
+    "UG-013",
+    "UG-015",
+    "UG-036"
+  ],
+  "register_droughts_missed": [
+    "UG-022"
+  ],
   "register_drought_spei": [
     {
       "event": "UG-003",
       "regions": "Northern",
       "window": "2010-12-01..2011-06-30",
       "n_district_months": 28,
-      "min_SPEI3": -0.63,
-      "min_SPEI6": -0.67,
-      "min_SPI6": -1.22
+      "min_SPEI3": -0.76,
+      "min_SPEI6": -0.81,
+      "min_SPI6": -1.32
     },
     {
       "event": "UG-013",
       "regions": "Northern",
       "window": "2016-01-01..2016-08-31",
       "n_district_months": 32,
-      "min_SPEI3": -1.14,
-      "min_SPEI6": -2.22,
-      "min_SPI6": -1.1
+      "min_SPEI3": -1.12,
+      "min_SPEI6": -2.25,
+      "min_SPI6": -1.22
     },
     {
       "event": "UG-015",
       "regions": "Northern;Eastern",
       "window": "2018-01-01..2018-06-30",
       "n_district_months": 54,
-      "min_SPEI3": -4.75,
-      "min_SPEI6": -1.72,
-      "min_SPI6": -1.42
+      "min_SPEI3": -1.71,
+      "min_SPEI6": -4.75,
+      "min_SPI6": -1.21
     },
     {
       "event": "UG-022",
       "regions": "Northern",
       "window": "2020-10-01..2021-03-31",
       "n_district_months": 24,
-      "min_SPEI3": -0.34,
-      "min_SPEI6": 0.26,
-      "min_SPI6": -0.01
+      "min_SPEI3": -0.4,
+      "min_SPEI6": 0.31,
+      "min_SPI6": -0.02
+    },
+    {
+      "event": "UG-036",
+      "regions": "Northern",
+      "window": "2024-01-01..2024-12-31",
+      "n_district_months": 48,
+      "min_SPEI3": -1.33,
+      "min_SPEI6": -2.23,
+      "min_SPI6": -1.22
     }
   ]
 }

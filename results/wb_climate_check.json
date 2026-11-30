@@ -20,19 +20,19 @@
       2022,
       2023
     ],
-    "pearson_r": 0.057,
-    "pearson_p": 0.832630302880017,
+    "pearson_r": 0.076,
+    "pearson_p": 0.7794103430570034,
     "spearman_rho": 0.094,
     "spearman_p": 0.7288144270239805,
     "sign_agreement": 0.562,
-    "mean_abs_diff": 1.108,
+    "mean_abs_diff": 1.058,
     "wb_range": [
       -0.83,
       2.43
     ],
     "ours_range": [
-      -1.26,
-      1.21
+      -1.14,
+      1.19
     ],
     "reading": "correlation of year-to-year movement; the two series are not on the same scale or inputs, so the level difference is not an error term"
   },
@@ -56,19 +56,19 @@
       2022,
       2023
     ],
-    "pearson_r": 0.097,
-    "pearson_p": 0.720883073626835,
-    "spearman_rho": 0.05,
-    "spearman_p": 0.8533318126227727,
+    "pearson_r": 0.086,
+    "pearson_p": 0.7525227257344781,
+    "spearman_rho": 0.022,
+    "spearman_p": 0.9355703365414365,
     "sign_agreement": 0.562,
-    "mean_abs_diff": 3.856,
+    "mean_abs_diff": 3.831,
     "wb_range": [
       -0.83,
       2.43
     ],
     "ours_range": [
       -4.75,
-      -0.99
+      -0.87
     ],
     "reading": "correlation of year-to-year movement; the two series are not on the same scale or inputs, so the level difference is not an error term"
   },
@@ -125,30 +125,35 @@
       2018,
       2020
     ],
-    "reading": "the Bank's index is a national annual mean: it can sit above the -1 severe-drought threshold in a year the register records droughts, because those droughts are seasonal and district-local"
+    "register_drought_years_outside_bank_record": [
+      2024
+    ],
+    "reading": "the Bank's index is a national annual mean: it can sit above the -1 severe-drought threshold in a year the register records droughts, because those droughts are seasonal and district-local; the comparison is restricted to register drought years inside the Bank's 1990-2023 record"
   },
   "precip_normal_check": {
     "wb_normal_mm": 1180.0,
     "wb_normal_years": 33,
     "wb_constant_across_years": true,
     "wb_source": null,
-    "era5_mean_annual_mm": 1588.8,
-    "era5_complete_year_loc_rows": 256,
+    "era5_mean_annual_mm": 1551.8,
+    "era5_complete_year_loc_rows": 294,
+    "era5_sites": 19,
+    "era5_sites_full_record": 16,
     "era5_years": [
       2008,
-      2023
+      2025
     ],
     "era5_year_min": 1180.1,
     "era5_year_max": 1965.7,
     "era5_driest_site": [
       "Mbarara",
-      720.4
+      723.6
     ],
     "era5_wettest_site": [
       "Mbale",
-      5077.0
+      4764.4
     ],
-    "pct_of_normal": 134.6,
+    "pct_of_normal": 131.5,
     "reading": "different products, different baselines, different sampling of the country: this is a scale sanity check on the reanalysis, not a validation of either number"
   },
   "portal_indicators": {

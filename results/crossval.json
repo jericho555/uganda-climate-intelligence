@@ -1,98 +1,82 @@
 {
   "Arua->Arua": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
     "tmean~tavg": 0.998,
-    "tmax": 0.993,
-    "tmin": 0.99,
-    "prcp": 0.939
+    "tmax": 0.991,
+    "tmin": 0.991,
+    "prcp": 0.935
   },
   "Gulu->Gulu": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
     "tmean~tavg": 0.999,
     "tmax": 0.996,
-    "tmin": 0.992,
-    "prcp": 0.931
+    "tmin": 0.991,
+    "prcp": 0.924
   },
   "Masindi->Masindi": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.997,
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
+    "tmean~tavg": 0.998,
     "tmax": 0.993,
-    "tmin": 0.972,
-    "prcp": 0.977
+    "tmin": 0.983,
+    "prcp": 0.97
   },
   "Soroti->Soroti": {
-    "n_months": 66,
-    "overlap": "2018-07-01..2023-12-01",
-    "tmean~tavg": 0.949,
-    "tmax": 0.97,
-    "tmin": 0.573,
-    "prcp": 0.269
-  },
-  "Kasese->FortPortal": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.948,
-    "tmax": 0.93,
-    "tmin": 0.7,
-    "prcp": 0.834
+    "n_months": 90,
+    "overlap": "2018-07-01..2025-12-01",
+    "tmean~tavg": 0.95,
+    "tmax": 0.966,
+    "tmin": 0.608,
+    "prcp": 0.393
   },
   "Kampala->Kampala": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.967,
-    "tmax": 0.941,
-    "tmin": 0.952,
-    "prcp": 0.919
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
+    "tmean~tavg": 0.973,
+    "tmax": 0.929,
+    "tmin": 0.956,
+    "prcp": 0.891
   },
   "Jinja->Jinja": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.991,
-    "tmax": 0.952,
-    "tmin": 0.978,
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
+    "tmean~tavg": 0.986,
+    "tmax": 0.943,
+    "tmin": 0.977,
     "prcp": 0.918
   },
   "Tororo->Tororo": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.993,
-    "tmax": 0.981,
-    "tmin": 0.934,
-    "prcp": 0.913
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
+    "tmean~tavg": 0.994,
+    "tmax": 0.984,
+    "tmin": 0.952,
+    "prcp": 0.908
   },
   "Mbarara->Mbarara": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.991,
-    "tmax": 0.985,
-    "tmin": 0.885,
-    "prcp": 0.889
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
+    "tmean~tavg": 0.988,
+    "tmax": 0.978,
+    "tmin": 0.931,
+    "prcp": 0.853
   },
   "Entebbe Airport->Kampala": {
-    "n_months": 190,
-    "overlap": "2008-01-01..2023-12-01",
-    "tmean~tavg": 0.76,
-    "tmax": 0.53,
-    "tmin": 0.296,
-    "prcp": 0.139
-  },
-  "Kabale->Mbarara": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.793,
-    "tmax": 0.728,
-    "tmin": 0.418,
-    "prcp": 0.738
+    "n_months": 214,
+    "overlap": "2008-01-01..2025-12-01",
+    "tmean~tavg": 0.776,
+    "tmax": 0.558,
+    "tmin": 0.271,
+    "prcp": 0.094
   },
   "Lira->Lira": {
-    "n_months": 36,
-    "overlap": "2021-01-01..2023-12-01",
-    "tmean~tavg": 0.999,
-    "tmax": 0.999,
-    "tmin": 0.991,
-    "prcp": 0.934
+    "n_months": 60,
+    "overlap": "2021-01-01..2025-12-01",
+    "tmean~tavg": 0.998,
+    "tmax": 0.997,
+    "tmin": 0.986,
+    "prcp": 0.897
   }
 }

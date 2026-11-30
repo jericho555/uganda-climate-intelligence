@@ -1,0 +1,2073 @@
+{
+  "question": "what the published numbers would become if the register were narrowed to what its sources document",
+  "rows_flagged_wider_than_source": [
+    "UG-033",
+    "UG-036"
+  ],
+  "alternates": {
+    "UG-033": {
+      "drop_regions": [
+        "Northern"
+      ]
+    },
+    "UG-036": {
+      "window": [
+        "2024-03-01",
+        "2024-05-31"
+      ]
+    }
+  },
+  "baseline_replication": {
+    "label_agreement_with_persisted": 1.0,
+    "event_recall_rows_reproduced": true,
+    "test_base_rate_matches_random_null": true,
+    "drought_corroboration_matches_summary": true
+  },
+  "baseline": {
+    "panel_rows": 107393,
+    "labelled_positive_district_days": 12967,
+    "labelled_positive_share": 0.120743,
+    "test_partition_rows": 43105,
+    "test_partition_positive_rate": 0.125577,
+    "window_coverage_of_register": 0.684211,
+    "events_detected": 26,
+    "events_total": 38,
+    "events_missed": [
+      "UG-002",
+      "UG-004",
+      "UG-005",
+      "UG-007",
+      "UG-008",
+      "UG-012",
+      "UG-014",
+      "UG-017",
+      "UG-021",
+      "UG-029",
+      "UG-032",
+      "UG-037"
+    ],
+    "detection_by_type": {
+      "Drought": 1.0,
+      "Flood": 0.75,
+      "Landslide": 0.462
+    },
+    "median_lead_time_days": 13.0,
+    "pct_early_warning_ge3d": 0.6363636363636364,
+    "drought_corroboration": "4 of 5",
+    "drought": {
+      "n_checked": 5,
+      "n_matched": 4,
+      "matched": [
+        "UG-003",
+        "UG-013",
+        "UG-015",
+        "UG-036"
+      ],
+      "missed": [
+        "UG-022"
+      ],
+      "rows": [
+        {
+          "event": "UG-003",
+          "regions": "Northern",
+          "n_district_months": 28,
+          "min_SPEI3": -0.76,
+          "min_SPI6": -1.32,
+          "matched": true
+        },
+        {
+          "event": "UG-013",
+          "regions": "Northern",
+          "n_district_months": 32,
+          "min_SPEI3": -1.12,
+          "min_SPI6": -1.22,
+          "matched": true
+        },
+        {
+          "event": "UG-015",
+          "regions": "Northern;Eastern",
+          "n_district_months": 54,
+          "min_SPEI3": -1.71,
+          "min_SPI6": -1.21,
+          "matched": true
+        },
+        {
+          "event": "UG-022",
+          "regions": "Northern",
+          "n_district_months": 24,
+          "min_SPEI3": -0.4,
+          "min_SPI6": -0.02,
+          "matched": false
+        },
+        {
+          "event": "UG-036",
+          "regions": "Northern",
+          "n_district_months": 48,
+          "min_SPEI3": -1.33,
+          "min_SPI6": -1.22,
+          "matched": true
+        }
+      ]
+    },
+    "ucasi_top3": [
+      {
+        "event_id": "UG-001",
+        "UCASI": 86.7,
+        "severity": "Extreme"
+      },
+      {
+        "event_id": "UG-015",
+        "UCASI": 77.1,
+        "severity": "Extreme"
+      },
+      {
+        "event_id": "UG-030",
+        "UCASI": 71.9,
+        "severity": "Extreme"
+      }
+    ],
+    "ucasi": {
+      "UG-001": {
+        "UCASI": 86.7,
+        "rank": 1,
+        "severity": "Extreme",
+        "anomaly_days": 105,
+        "districts_affected": 10
+      },
+      "UG-015": {
+        "UCASI": 77.1,
+        "rank": 2,
+        "severity": "Extreme",
+        "anomaly_days": 72,
+        "districts_affected": 9
+      },
+      "UG-030": {
+        "UCASI": 71.9,
+        "rank": 3,
+        "severity": "Extreme",
+        "anomaly_days": 55,
+        "districts_affected": 5
+      },
+      "UG-027": {
+        "UCASI": 71.1,
+        "rank": 4,
+        "severity": "Extreme",
+        "anomaly_days": 57,
+        "districts_affected": 5
+      },
+      "UG-033": {
+        "UCASI": 70.1,
+        "rank": 5,
+        "severity": "High",
+        "anomaly_days": 53,
+        "districts_affected": 6
+      },
+      "UG-010": {
+        "UCASI": 68.1,
+        "rank": 6,
+        "severity": "High",
+        "anomaly_days": 28,
+        "districts_affected": 6
+      },
+      "UG-036": {
+        "UCASI": 65.8,
+        "rank": 7,
+        "severity": "High",
+        "anomaly_days": 74,
+        "districts_affected": 4
+      },
+      "UG-031": {
+        "UCASI": 62.0,
+        "rank": 8,
+        "severity": "High",
+        "anomaly_days": 26,
+        "districts_affected": 4
+      },
+      "UG-024": {
+        "UCASI": 62.0,
+        "rank": 9,
+        "severity": "High",
+        "anomaly_days": 28,
+        "districts_affected": 5
+      },
+      "UG-016": {
+        "UCASI": 61.6,
+        "rank": 10,
+        "severity": "High",
+        "anomaly_days": 34,
+        "districts_affected": 5
+      },
+      "UG-018": {
+        "UCASI": 57.5,
+        "rank": 11,
+        "severity": "High",
+        "anomaly_days": 36,
+        "districts_affected": 3
+      },
+      "UG-026": {
+        "UCASI": 57.2,
+        "rank": 12,
+        "severity": "High",
+        "anomaly_days": 5,
+        "districts_affected": 2
+      },
+      "UG-009": {
+        "UCASI": 54.8,
+        "rank": 13,
+        "severity": "Moderate",
+        "anomaly_days": 5,
+        "districts_affected": 2
+      },
+      "UG-003": {
+        "UCASI": 50.0,
+        "rank": 14,
+        "severity": "Moderate",
+        "anomaly_days": 12,
+        "districts_affected": 4
+      },
+      "UG-034": {
+        "UCASI": 48.5,
+        "rank": 15,
+        "severity": "Moderate",
+        "anomaly_days": 3,
+        "districts_affected": 1
+      },
+      "UG-038": {
+        "UCASI": 46.3,
+        "rank": 16,
+        "severity": "Moderate",
+        "anomaly_days": 3,
+        "districts_affected": 1
+      },
+      "UG-025": {
+        "UCASI": 44.4,
+        "rank": 17,
+        "severity": "Moderate",
+        "anomaly_days": 8,
+        "districts_affected": 2
+      },
+      "UG-035": {
+        "UCASI": 44.2,
+        "rank": 18,
+        "severity": "Moderate",
+        "anomaly_days": 3,
+        "districts_affected": 2
+      },
+      "UG-006": {
+        "UCASI": 43.5,
+        "rank": 19,
+        "severity": "Moderate",
+        "anomaly_days": 3,
+        "districts_affected": 1
+      },
+      "UG-013": {
+        "UCASI": 43.0,
+        "rank": 20,
+        "severity": "Moderate",
+        "anomaly_days": 7,
+        "districts_affected": 3
+      },
+      "UG-023": {
+        "UCASI": 42.2,
+        "rank": 21,
+        "severity": "Moderate",
+        "anomaly_days": 2,
+        "districts_affected": 1
+      },
+      "UG-011": {
+        "UCASI": 42.1,
+        "rank": 22,
+        "severity": "Moderate",
+        "anomaly_days": 3,
+        "districts_affected": 2
+      },
+      "UG-019": {
+        "UCASI": 42.1,
+        "rank": 23,
+        "severity": "Moderate",
+        "anomaly_days": 3,
+        "districts_affected": 1
+      },
+      "UG-020": {
+        "UCASI": 36.7,
+        "rank": 24,
+        "severity": "Low",
+        "anomaly_days": 3,
+        "districts_affected": 1
+      },
+      "UG-022": {
+        "UCASI": 35.9,
+        "rank": 25,
+        "severity": "Low",
+        "anomaly_days": 4,
+        "districts_affected": 1
+      },
+      "UG-028": {
+        "UCASI": 34.3,
+        "rank": 26,
+        "severity": "Low",
+        "anomaly_days": 2,
+        "districts_affected": 1
+      },
+      "UG-012": {
+        "UCASI": 28.4,
+        "rank": 27,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-029": {
+        "UCASI": 26.3,
+        "rank": 28,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-004": {
+        "UCASI": 23.4,
+        "rank": 29,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-032": {
+        "UCASI": 22.0,
+        "rank": 30,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-007": {
+        "UCASI": 21.5,
+        "rank": 31,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-017": {
+        "UCASI": 18.6,
+        "rank": 32,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-021": {
+        "UCASI": 18.1,
+        "rank": 33,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-014": {
+        "UCASI": 17.5,
+        "rank": 34,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-037": {
+        "UCASI": 16.3,
+        "rank": 35,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-008": {
+        "UCASI": 11.7,
+        "rank": 36,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-005": {
+        "UCASI": 11.1,
+        "rank": 37,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      },
+      "UG-002": {
+        "UCASI": 6.8,
+        "rank": 38,
+        "severity": "Low",
+        "anomaly_days": 0,
+        "districts_affected": 0
+      }
+    }
+  },
+  "variants": {
+    "drop_UG-033_Northern": {
+      "rows_changed": [
+        {
+          "event_id": "UG-033",
+          "before": {
+            "regions": "Eastern;Central;Western;Northern",
+            "start": "2024-04-25",
+            "end": "2024-05-31"
+          },
+          "after": {
+            "regions": "Eastern;Central;Western",
+            "start": "2024-04-25",
+            "end": "2024-05-31"
+          }
+        }
+      ],
+      "metrics": {
+        "panel_rows": 107393,
+        "labelled_positive_district_days": 12967,
+        "labelled_positive_share": 0.120743,
+        "test_partition_rows": 43105,
+        "test_partition_positive_rate": 0.125577,
+        "window_coverage_of_register": 0.684211,
+        "events_detected": 26,
+        "events_total": 38,
+        "events_missed": [
+          "UG-002",
+          "UG-004",
+          "UG-005",
+          "UG-007",
+          "UG-008",
+          "UG-012",
+          "UG-014",
+          "UG-017",
+          "UG-021",
+          "UG-029",
+          "UG-032",
+          "UG-037"
+        ],
+        "detection_by_type": {
+          "Drought": 1.0,
+          "Flood": 0.75,
+          "Landslide": 0.462
+        },
+        "median_lead_time_days": 13.0,
+        "pct_early_warning_ge3d": 0.6363636363636364,
+        "drought_corroboration": "4 of 5",
+        "drought": {
+          "n_checked": 5,
+          "n_matched": 4,
+          "matched": [
+            "UG-003",
+            "UG-013",
+            "UG-015",
+            "UG-036"
+          ],
+          "missed": [
+            "UG-022"
+          ],
+          "rows": [
+            {
+              "event": "UG-003",
+              "regions": "Northern",
+              "n_district_months": 28,
+              "min_SPEI3": -0.76,
+              "min_SPI6": -1.32,
+              "matched": true
+            },
+            {
+              "event": "UG-013",
+              "regions": "Northern",
+              "n_district_months": 32,
+              "min_SPEI3": -1.12,
+              "min_SPI6": -1.22,
+              "matched": true
+            },
+            {
+              "event": "UG-015",
+              "regions": "Northern;Eastern",
+              "n_district_months": 54,
+              "min_SPEI3": -1.71,
+              "min_SPI6": -1.21,
+              "matched": true
+            },
+            {
+              "event": "UG-022",
+              "regions": "Northern",
+              "n_district_months": 24,
+              "min_SPEI3": -0.4,
+              "min_SPI6": -0.02,
+              "matched": false
+            },
+            {
+              "event": "UG-036",
+              "regions": "Northern",
+              "n_district_months": 48,
+              "min_SPEI3": -1.33,
+              "min_SPI6": -1.22,
+              "matched": true
+            }
+          ]
+        },
+        "ucasi_top3": [
+          {
+            "event_id": "UG-001",
+            "UCASI": 86.7,
+            "severity": "Extreme"
+          },
+          {
+            "event_id": "UG-015",
+            "UCASI": 77.1,
+            "severity": "Extreme"
+          },
+          {
+            "event_id": "UG-030",
+            "UCASI": 71.9,
+            "severity": "Extreme"
+          }
+        ],
+        "ucasi": {
+          "UG-001": {
+            "UCASI": 86.7,
+            "rank": 1,
+            "severity": "Extreme",
+            "anomaly_days": 105,
+            "districts_affected": 10
+          },
+          "UG-015": {
+            "UCASI": 77.1,
+            "rank": 2,
+            "severity": "Extreme",
+            "anomaly_days": 72,
+            "districts_affected": 9
+          },
+          "UG-030": {
+            "UCASI": 71.9,
+            "rank": 3,
+            "severity": "Extreme",
+            "anomaly_days": 55,
+            "districts_affected": 5
+          },
+          "UG-027": {
+            "UCASI": 71.1,
+            "rank": 4,
+            "severity": "Extreme",
+            "anomaly_days": 57,
+            "districts_affected": 5
+          },
+          "UG-010": {
+            "UCASI": 68.1,
+            "rank": 5,
+            "severity": "High",
+            "anomaly_days": 28,
+            "districts_affected": 6
+          },
+          "UG-033": {
+            "UCASI": 67.3,
+            "rank": 6,
+            "severity": "High",
+            "anomaly_days": 48,
+            "districts_affected": 5
+          },
+          "UG-036": {
+            "UCASI": 65.8,
+            "rank": 7,
+            "severity": "High",
+            "anomaly_days": 74,
+            "districts_affected": 4
+          },
+          "UG-031": {
+            "UCASI": 62.0,
+            "rank": 8,
+            "severity": "High",
+            "anomaly_days": 26,
+            "districts_affected": 4
+          },
+          "UG-024": {
+            "UCASI": 62.0,
+            "rank": 9,
+            "severity": "High",
+            "anomaly_days": 28,
+            "districts_affected": 5
+          },
+          "UG-016": {
+            "UCASI": 61.6,
+            "rank": 10,
+            "severity": "High",
+            "anomaly_days": 34,
+            "districts_affected": 5
+          },
+          "UG-018": {
+            "UCASI": 57.5,
+            "rank": 11,
+            "severity": "High",
+            "anomaly_days": 36,
+            "districts_affected": 3
+          },
+          "UG-026": {
+            "UCASI": 57.2,
+            "rank": 12,
+            "severity": "High",
+            "anomaly_days": 5,
+            "districts_affected": 2
+          },
+          "UG-009": {
+            "UCASI": 54.8,
+            "rank": 13,
+            "severity": "Moderate",
+            "anomaly_days": 5,
+            "districts_affected": 2
+          },
+          "UG-003": {
+            "UCASI": 50.0,
+            "rank": 14,
+            "severity": "Moderate",
+            "anomaly_days": 12,
+            "districts_affected": 4
+          },
+          "UG-034": {
+            "UCASI": 48.5,
+            "rank": 15,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-038": {
+            "UCASI": 46.3,
+            "rank": 16,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-025": {
+            "UCASI": 44.4,
+            "rank": 17,
+            "severity": "Moderate",
+            "anomaly_days": 8,
+            "districts_affected": 2
+          },
+          "UG-035": {
+            "UCASI": 44.2,
+            "rank": 18,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 2
+          },
+          "UG-006": {
+            "UCASI": 43.5,
+            "rank": 19,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-013": {
+            "UCASI": 43.0,
+            "rank": 20,
+            "severity": "Moderate",
+            "anomaly_days": 7,
+            "districts_affected": 3
+          },
+          "UG-023": {
+            "UCASI": 42.2,
+            "rank": 21,
+            "severity": "Moderate",
+            "anomaly_days": 2,
+            "districts_affected": 1
+          },
+          "UG-011": {
+            "UCASI": 42.1,
+            "rank": 22,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 2
+          },
+          "UG-019": {
+            "UCASI": 42.1,
+            "rank": 23,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-020": {
+            "UCASI": 36.7,
+            "rank": 24,
+            "severity": "Low",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-022": {
+            "UCASI": 35.9,
+            "rank": 25,
+            "severity": "Low",
+            "anomaly_days": 4,
+            "districts_affected": 1
+          },
+          "UG-028": {
+            "UCASI": 34.3,
+            "rank": 26,
+            "severity": "Low",
+            "anomaly_days": 2,
+            "districts_affected": 1
+          },
+          "UG-012": {
+            "UCASI": 28.4,
+            "rank": 27,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-029": {
+            "UCASI": 26.3,
+            "rank": 28,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-004": {
+            "UCASI": 23.4,
+            "rank": 29,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-032": {
+            "UCASI": 22.0,
+            "rank": 30,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-007": {
+            "UCASI": 21.5,
+            "rank": 31,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-017": {
+            "UCASI": 18.6,
+            "rank": 32,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-021": {
+            "UCASI": 18.1,
+            "rank": 33,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-014": {
+            "UCASI": 17.5,
+            "rank": 34,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-037": {
+            "UCASI": 16.3,
+            "rank": 35,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-008": {
+            "UCASI": 11.7,
+            "rank": 36,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-005": {
+            "UCASI": 11.1,
+            "rank": 37,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-002": {
+            "UCASI": 6.8,
+            "rank": 38,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          }
+        }
+      }
+    },
+    "narrow_UG-036_to_documented_MAM": {
+      "rows_changed": [
+        {
+          "event_id": "UG-036",
+          "before": {
+            "regions": "Northern",
+            "start": "2024-01-01",
+            "end": "2024-12-31"
+          },
+          "after": {
+            "regions": "Northern",
+            "start": "2024-03-01",
+            "end": "2024-05-31"
+          }
+        }
+      ],
+      "metrics": {
+        "panel_rows": 107393,
+        "labelled_positive_district_days": 11871,
+        "labelled_positive_share": 0.110538,
+        "test_partition_rows": 43105,
+        "test_partition_positive_rate": 0.100151,
+        "window_coverage_of_register": 0.684211,
+        "events_detected": 26,
+        "events_total": 38,
+        "events_missed": [
+          "UG-002",
+          "UG-004",
+          "UG-005",
+          "UG-007",
+          "UG-008",
+          "UG-012",
+          "UG-014",
+          "UG-017",
+          "UG-021",
+          "UG-029",
+          "UG-032",
+          "UG-037"
+        ],
+        "detection_by_type": {
+          "Drought": 1.0,
+          "Flood": 0.75,
+          "Landslide": 0.462
+        },
+        "median_lead_time_days": 13.0,
+        "pct_early_warning_ge3d": 0.6363636363636364,
+        "drought_corroboration": "4 of 5",
+        "drought": {
+          "n_checked": 5,
+          "n_matched": 4,
+          "matched": [
+            "UG-003",
+            "UG-013",
+            "UG-015",
+            "UG-036"
+          ],
+          "missed": [
+            "UG-022"
+          ],
+          "rows": [
+            {
+              "event": "UG-003",
+              "regions": "Northern",
+              "n_district_months": 28,
+              "min_SPEI3": -0.76,
+              "min_SPI6": -1.32,
+              "matched": true
+            },
+            {
+              "event": "UG-013",
+              "regions": "Northern",
+              "n_district_months": 32,
+              "min_SPEI3": -1.12,
+              "min_SPI6": -1.22,
+              "matched": true
+            },
+            {
+              "event": "UG-015",
+              "regions": "Northern;Eastern",
+              "n_district_months": 54,
+              "min_SPEI3": -1.71,
+              "min_SPI6": -1.21,
+              "matched": true
+            },
+            {
+              "event": "UG-022",
+              "regions": "Northern",
+              "n_district_months": 24,
+              "min_SPEI3": -0.4,
+              "min_SPI6": -0.02,
+              "matched": false
+            },
+            {
+              "event": "UG-036",
+              "regions": "Northern",
+              "n_district_months": 12,
+              "min_SPEI3": -1.13,
+              "min_SPI6": -0.68,
+              "matched": true
+            }
+          ]
+        },
+        "ucasi_top3": [
+          {
+            "event_id": "UG-001",
+            "UCASI": 86.7,
+            "severity": "Extreme"
+          },
+          {
+            "event_id": "UG-015",
+            "UCASI": 77.1,
+            "severity": "Extreme"
+          },
+          {
+            "event_id": "UG-030",
+            "UCASI": 71.9,
+            "severity": "Extreme"
+          }
+        ],
+        "ucasi": {
+          "UG-001": {
+            "UCASI": 86.7,
+            "rank": 1,
+            "severity": "Extreme",
+            "anomaly_days": 105,
+            "districts_affected": 10
+          },
+          "UG-015": {
+            "UCASI": 77.1,
+            "rank": 2,
+            "severity": "Extreme",
+            "anomaly_days": 72,
+            "districts_affected": 9
+          },
+          "UG-030": {
+            "UCASI": 71.9,
+            "rank": 3,
+            "severity": "Extreme",
+            "anomaly_days": 55,
+            "districts_affected": 5
+          },
+          "UG-027": {
+            "UCASI": 71.1,
+            "rank": 4,
+            "severity": "Extreme",
+            "anomaly_days": 57,
+            "districts_affected": 5
+          },
+          "UG-033": {
+            "UCASI": 70.1,
+            "rank": 5,
+            "severity": "High",
+            "anomaly_days": 53,
+            "districts_affected": 6
+          },
+          "UG-010": {
+            "UCASI": 68.1,
+            "rank": 6,
+            "severity": "High",
+            "anomaly_days": 28,
+            "districts_affected": 6
+          },
+          "UG-031": {
+            "UCASI": 62.0,
+            "rank": 7,
+            "severity": "High",
+            "anomaly_days": 26,
+            "districts_affected": 4
+          },
+          "UG-024": {
+            "UCASI": 62.0,
+            "rank": 8,
+            "severity": "High",
+            "anomaly_days": 28,
+            "districts_affected": 5
+          },
+          "UG-016": {
+            "UCASI": 61.6,
+            "rank": 9,
+            "severity": "High",
+            "anomaly_days": 34,
+            "districts_affected": 5
+          },
+          "UG-018": {
+            "UCASI": 57.5,
+            "rank": 10,
+            "severity": "High",
+            "anomaly_days": 36,
+            "districts_affected": 3
+          },
+          "UG-026": {
+            "UCASI": 57.2,
+            "rank": 11,
+            "severity": "High",
+            "anomaly_days": 5,
+            "districts_affected": 2
+          },
+          "UG-009": {
+            "UCASI": 54.8,
+            "rank": 12,
+            "severity": "High",
+            "anomaly_days": 5,
+            "districts_affected": 2
+          },
+          "UG-003": {
+            "UCASI": 50.0,
+            "rank": 13,
+            "severity": "Moderate",
+            "anomaly_days": 12,
+            "districts_affected": 4
+          },
+          "UG-034": {
+            "UCASI": 48.5,
+            "rank": 14,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-038": {
+            "UCASI": 46.3,
+            "rank": 15,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-025": {
+            "UCASI": 44.4,
+            "rank": 16,
+            "severity": "Moderate",
+            "anomaly_days": 8,
+            "districts_affected": 2
+          },
+          "UG-035": {
+            "UCASI": 44.2,
+            "rank": 17,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 2
+          },
+          "UG-036": {
+            "UCASI": 43.9,
+            "rank": 18,
+            "severity": "Moderate",
+            "anomaly_days": 11,
+            "districts_affected": 3
+          },
+          "UG-006": {
+            "UCASI": 43.5,
+            "rank": 19,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-013": {
+            "UCASI": 43.0,
+            "rank": 20,
+            "severity": "Moderate",
+            "anomaly_days": 7,
+            "districts_affected": 3
+          },
+          "UG-023": {
+            "UCASI": 42.2,
+            "rank": 21,
+            "severity": "Moderate",
+            "anomaly_days": 2,
+            "districts_affected": 1
+          },
+          "UG-011": {
+            "UCASI": 42.1,
+            "rank": 22,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 2
+          },
+          "UG-019": {
+            "UCASI": 42.1,
+            "rank": 23,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-020": {
+            "UCASI": 36.7,
+            "rank": 24,
+            "severity": "Low",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-022": {
+            "UCASI": 35.9,
+            "rank": 25,
+            "severity": "Low",
+            "anomaly_days": 4,
+            "districts_affected": 1
+          },
+          "UG-028": {
+            "UCASI": 34.3,
+            "rank": 26,
+            "severity": "Low",
+            "anomaly_days": 2,
+            "districts_affected": 1
+          },
+          "UG-012": {
+            "UCASI": 28.4,
+            "rank": 27,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-029": {
+            "UCASI": 26.3,
+            "rank": 28,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-004": {
+            "UCASI": 23.4,
+            "rank": 29,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-032": {
+            "UCASI": 22.0,
+            "rank": 30,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-007": {
+            "UCASI": 21.5,
+            "rank": 31,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-017": {
+            "UCASI": 18.6,
+            "rank": 32,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-021": {
+            "UCASI": 18.1,
+            "rank": 33,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-014": {
+            "UCASI": 17.5,
+            "rank": 34,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-037": {
+            "UCASI": 16.3,
+            "rank": 35,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-008": {
+            "UCASI": 11.7,
+            "rank": 36,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-005": {
+            "UCASI": 11.1,
+            "rank": 37,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-002": {
+            "UCASI": 6.8,
+            "rank": 38,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          }
+        }
+      }
+    },
+    "both_narrowed": {
+      "rows_changed": [
+        {
+          "event_id": "UG-033",
+          "before": {
+            "regions": "Eastern;Central;Western;Northern",
+            "start": "2024-04-25",
+            "end": "2024-05-31"
+          },
+          "after": {
+            "regions": "Eastern;Central;Western",
+            "start": "2024-04-25",
+            "end": "2024-05-31"
+          }
+        },
+        {
+          "event_id": "UG-036",
+          "before": {
+            "regions": "Northern",
+            "start": "2024-01-01",
+            "end": "2024-12-31"
+          },
+          "after": {
+            "regions": "Northern",
+            "start": "2024-03-01",
+            "end": "2024-05-31"
+          }
+        }
+      ],
+      "metrics": {
+        "panel_rows": 107393,
+        "labelled_positive_district_days": 11871,
+        "labelled_positive_share": 0.110538,
+        "test_partition_rows": 43105,
+        "test_partition_positive_rate": 0.100151,
+        "window_coverage_of_register": 0.684211,
+        "events_detected": 26,
+        "events_total": 38,
+        "events_missed": [
+          "UG-002",
+          "UG-004",
+          "UG-005",
+          "UG-007",
+          "UG-008",
+          "UG-012",
+          "UG-014",
+          "UG-017",
+          "UG-021",
+          "UG-029",
+          "UG-032",
+          "UG-037"
+        ],
+        "detection_by_type": {
+          "Drought": 1.0,
+          "Flood": 0.75,
+          "Landslide": 0.462
+        },
+        "median_lead_time_days": 13.0,
+        "pct_early_warning_ge3d": 0.6363636363636364,
+        "drought_corroboration": "4 of 5",
+        "drought": {
+          "n_checked": 5,
+          "n_matched": 4,
+          "matched": [
+            "UG-003",
+            "UG-013",
+            "UG-015",
+            "UG-036"
+          ],
+          "missed": [
+            "UG-022"
+          ],
+          "rows": [
+            {
+              "event": "UG-003",
+              "regions": "Northern",
+              "n_district_months": 28,
+              "min_SPEI3": -0.76,
+              "min_SPI6": -1.32,
+              "matched": true
+            },
+            {
+              "event": "UG-013",
+              "regions": "Northern",
+              "n_district_months": 32,
+              "min_SPEI3": -1.12,
+              "min_SPI6": -1.22,
+              "matched": true
+            },
+            {
+              "event": "UG-015",
+              "regions": "Northern;Eastern",
+              "n_district_months": 54,
+              "min_SPEI3": -1.71,
+              "min_SPI6": -1.21,
+              "matched": true
+            },
+            {
+              "event": "UG-022",
+              "regions": "Northern",
+              "n_district_months": 24,
+              "min_SPEI3": -0.4,
+              "min_SPI6": -0.02,
+              "matched": false
+            },
+            {
+              "event": "UG-036",
+              "regions": "Northern",
+              "n_district_months": 12,
+              "min_SPEI3": -1.13,
+              "min_SPI6": -0.68,
+              "matched": true
+            }
+          ]
+        },
+        "ucasi_top3": [
+          {
+            "event_id": "UG-001",
+            "UCASI": 86.7,
+            "severity": "Extreme"
+          },
+          {
+            "event_id": "UG-015",
+            "UCASI": 77.1,
+            "severity": "Extreme"
+          },
+          {
+            "event_id": "UG-030",
+            "UCASI": 71.9,
+            "severity": "Extreme"
+          }
+        ],
+        "ucasi": {
+          "UG-001": {
+            "UCASI": 86.7,
+            "rank": 1,
+            "severity": "Extreme",
+            "anomaly_days": 105,
+            "districts_affected": 10
+          },
+          "UG-015": {
+            "UCASI": 77.1,
+            "rank": 2,
+            "severity": "Extreme",
+            "anomaly_days": 72,
+            "districts_affected": 9
+          },
+          "UG-030": {
+            "UCASI": 71.9,
+            "rank": 3,
+            "severity": "Extreme",
+            "anomaly_days": 55,
+            "districts_affected": 5
+          },
+          "UG-027": {
+            "UCASI": 71.1,
+            "rank": 4,
+            "severity": "Extreme",
+            "anomaly_days": 57,
+            "districts_affected": 5
+          },
+          "UG-010": {
+            "UCASI": 68.1,
+            "rank": 5,
+            "severity": "High",
+            "anomaly_days": 28,
+            "districts_affected": 6
+          },
+          "UG-033": {
+            "UCASI": 67.3,
+            "rank": 6,
+            "severity": "High",
+            "anomaly_days": 48,
+            "districts_affected": 5
+          },
+          "UG-031": {
+            "UCASI": 62.0,
+            "rank": 7,
+            "severity": "High",
+            "anomaly_days": 26,
+            "districts_affected": 4
+          },
+          "UG-024": {
+            "UCASI": 62.0,
+            "rank": 8,
+            "severity": "High",
+            "anomaly_days": 28,
+            "districts_affected": 5
+          },
+          "UG-016": {
+            "UCASI": 61.6,
+            "rank": 9,
+            "severity": "High",
+            "anomaly_days": 34,
+            "districts_affected": 5
+          },
+          "UG-018": {
+            "UCASI": 57.5,
+            "rank": 10,
+            "severity": "High",
+            "anomaly_days": 36,
+            "districts_affected": 3
+          },
+          "UG-026": {
+            "UCASI": 57.2,
+            "rank": 11,
+            "severity": "High",
+            "anomaly_days": 5,
+            "districts_affected": 2
+          },
+          "UG-009": {
+            "UCASI": 54.8,
+            "rank": 12,
+            "severity": "High",
+            "anomaly_days": 5,
+            "districts_affected": 2
+          },
+          "UG-003": {
+            "UCASI": 50.0,
+            "rank": 13,
+            "severity": "Moderate",
+            "anomaly_days": 12,
+            "districts_affected": 4
+          },
+          "UG-034": {
+            "UCASI": 48.5,
+            "rank": 14,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-038": {
+            "UCASI": 46.3,
+            "rank": 15,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-025": {
+            "UCASI": 44.4,
+            "rank": 16,
+            "severity": "Moderate",
+            "anomaly_days": 8,
+            "districts_affected": 2
+          },
+          "UG-035": {
+            "UCASI": 44.2,
+            "rank": 17,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 2
+          },
+          "UG-036": {
+            "UCASI": 43.9,
+            "rank": 18,
+            "severity": "Moderate",
+            "anomaly_days": 11,
+            "districts_affected": 3
+          },
+          "UG-006": {
+            "UCASI": 43.5,
+            "rank": 19,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-013": {
+            "UCASI": 43.0,
+            "rank": 20,
+            "severity": "Moderate",
+            "anomaly_days": 7,
+            "districts_affected": 3
+          },
+          "UG-023": {
+            "UCASI": 42.2,
+            "rank": 21,
+            "severity": "Moderate",
+            "anomaly_days": 2,
+            "districts_affected": 1
+          },
+          "UG-011": {
+            "UCASI": 42.1,
+            "rank": 22,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 2
+          },
+          "UG-019": {
+            "UCASI": 42.1,
+            "rank": 23,
+            "severity": "Moderate",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-020": {
+            "UCASI": 36.7,
+            "rank": 24,
+            "severity": "Low",
+            "anomaly_days": 3,
+            "districts_affected": 1
+          },
+          "UG-022": {
+            "UCASI": 35.9,
+            "rank": 25,
+            "severity": "Low",
+            "anomaly_days": 4,
+            "districts_affected": 1
+          },
+          "UG-028": {
+            "UCASI": 34.3,
+            "rank": 26,
+            "severity": "Low",
+            "anomaly_days": 2,
+            "districts_affected": 1
+          },
+          "UG-012": {
+            "UCASI": 28.4,
+            "rank": 27,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-029": {
+            "UCASI": 26.3,
+            "rank": 28,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-004": {
+            "UCASI": 23.4,
+            "rank": 29,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-032": {
+            "UCASI": 22.0,
+            "rank": 30,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-007": {
+            "UCASI": 21.5,
+            "rank": 31,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-017": {
+            "UCASI": 18.6,
+            "rank": 32,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-021": {
+            "UCASI": 18.1,
+            "rank": 33,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-014": {
+            "UCASI": 17.5,
+            "rank": 34,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-037": {
+            "UCASI": 16.3,
+            "rank": 35,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-008": {
+            "UCASI": 11.7,
+            "rank": 36,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-005": {
+            "UCASI": 11.1,
+            "rank": 37,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          },
+          "UG-002": {
+            "UCASI": 6.8,
+            "rank": 38,
+            "severity": "Low",
+            "anomaly_days": 0,
+            "districts_affected": 0
+          }
+        }
+      }
+    }
+  },
+  "deltas_vs_baseline": {
+    "drop_UG-033_Northern": {
+      "window_coverage_delta": 0.0,
+      "events_detected_delta": 0,
+      "events_newly_missed": [],
+      "test_positive_rate_delta": 0.0,
+      "labelled_positive_delta": 0,
+      "drought_corroboration_changed": false,
+      "median_lead_time_days": [
+        13.0,
+        13.0
+      ],
+      "top3_order_changed": false,
+      "max_abs_ucasi_shift": 2.799999999999997,
+      "events_whose_ucasi_or_rank_or_band_moved": [
+        {
+          "event_id": "UG-010",
+          "ucasi": [
+            68.1,
+            68.1
+          ],
+          "rank": [
+            6,
+            5
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-033",
+          "ucasi": [
+            70.1,
+            67.3
+          ],
+          "rank": [
+            5,
+            6
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        }
+      ]
+    },
+    "narrow_UG-036_to_documented_MAM": {
+      "window_coverage_delta": 0.0,
+      "events_detected_delta": 0,
+      "events_newly_missed": [],
+      "test_positive_rate_delta": -0.025426,
+      "labelled_positive_delta": -1096,
+      "drought_corroboration_changed": false,
+      "median_lead_time_days": [
+        13.0,
+        13.0
+      ],
+      "top3_order_changed": false,
+      "max_abs_ucasi_shift": 21.9,
+      "events_whose_ucasi_or_rank_or_band_moved": [
+        {
+          "event_id": "UG-031",
+          "ucasi": [
+            62.0,
+            62.0
+          ],
+          "rank": [
+            8,
+            7
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-024",
+          "ucasi": [
+            62.0,
+            62.0
+          ],
+          "rank": [
+            9,
+            8
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-016",
+          "ucasi": [
+            61.6,
+            61.6
+          ],
+          "rank": [
+            10,
+            9
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-018",
+          "ucasi": [
+            57.5,
+            57.5
+          ],
+          "rank": [
+            11,
+            10
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-026",
+          "ucasi": [
+            57.2,
+            57.2
+          ],
+          "rank": [
+            12,
+            11
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-009",
+          "ucasi": [
+            54.8,
+            54.8
+          ],
+          "rank": [
+            13,
+            12
+          ],
+          "severity": [
+            "Moderate",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-003",
+          "ucasi": [
+            50.0,
+            50.0
+          ],
+          "rank": [
+            14,
+            13
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-034",
+          "ucasi": [
+            48.5,
+            48.5
+          ],
+          "rank": [
+            15,
+            14
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-038",
+          "ucasi": [
+            46.3,
+            46.3
+          ],
+          "rank": [
+            16,
+            15
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-025",
+          "ucasi": [
+            44.4,
+            44.4
+          ],
+          "rank": [
+            17,
+            16
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-035",
+          "ucasi": [
+            44.2,
+            44.2
+          ],
+          "rank": [
+            18,
+            17
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-036",
+          "ucasi": [
+            65.8,
+            43.9
+          ],
+          "rank": [
+            7,
+            18
+          ],
+          "severity": [
+            "High",
+            "Moderate"
+          ]
+        }
+      ]
+    },
+    "both_narrowed": {
+      "window_coverage_delta": 0.0,
+      "events_detected_delta": 0,
+      "events_newly_missed": [],
+      "test_positive_rate_delta": -0.025426,
+      "labelled_positive_delta": -1096,
+      "drought_corroboration_changed": false,
+      "median_lead_time_days": [
+        13.0,
+        13.0
+      ],
+      "top3_order_changed": false,
+      "max_abs_ucasi_shift": 21.9,
+      "events_whose_ucasi_or_rank_or_band_moved": [
+        {
+          "event_id": "UG-010",
+          "ucasi": [
+            68.1,
+            68.1
+          ],
+          "rank": [
+            6,
+            5
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-033",
+          "ucasi": [
+            70.1,
+            67.3
+          ],
+          "rank": [
+            5,
+            6
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-031",
+          "ucasi": [
+            62.0,
+            62.0
+          ],
+          "rank": [
+            8,
+            7
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-024",
+          "ucasi": [
+            62.0,
+            62.0
+          ],
+          "rank": [
+            9,
+            8
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-016",
+          "ucasi": [
+            61.6,
+            61.6
+          ],
+          "rank": [
+            10,
+            9
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-018",
+          "ucasi": [
+            57.5,
+            57.5
+          ],
+          "rank": [
+            11,
+            10
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-026",
+          "ucasi": [
+            57.2,
+            57.2
+          ],
+          "rank": [
+            12,
+            11
+          ],
+          "severity": [
+            "High",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-009",
+          "ucasi": [
+            54.8,
+            54.8
+          ],
+          "rank": [
+            13,
+            12
+          ],
+          "severity": [
+            "Moderate",
+            "High"
+          ]
+        },
+        {
+          "event_id": "UG-003",
+          "ucasi": [
+            50.0,
+            50.0
+          ],
+          "rank": [
+            14,
+            13
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-034",
+          "ucasi": [
+            48.5,
+            48.5
+          ],
+          "rank": [
+            15,
+            14
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-038",
+          "ucasi": [
+            46.3,
+            46.3
+          ],
+          "rank": [
+            16,
+            15
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-025",
+          "ucasi": [
+            44.4,
+            44.4
+          ],
+          "rank": [
+            17,
+            16
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-035",
+          "ucasi": [
+            44.2,
+            44.2
+          ],
+          "rank": [
+            18,
+            17
+          ],
+          "severity": [
+            "Moderate",
+            "Moderate"
+          ]
+        },
+        {
+          "event_id": "UG-036",
+          "ucasi": [
+            65.8,
+            43.9
+          ],
+          "rank": [
+            7,
+            18
+          ],
+          "severity": [
+            "High",
+            "Moderate"
+          ]
+        }
+      ]
+    }
+  },
+  "headline_values_at_stake": {
+    "window_coverage_of_register": 0.684211,
+    "test_partition_positive_rate": 0.125577,
+    "drought_corroboration": "4 of 5",
+    "ucasi_of_flagged_rows": {
+      "UG-033": {
+        "UCASI": 70.1,
+        "rank": 5,
+        "severity": "High",
+        "anomaly_days": 53,
+        "districts_affected": 6
+      },
+      "UG-036": {
+        "UCASI": 65.8,
+        "rank": 7,
+        "severity": "High",
+        "anomaly_days": 74,
+        "districts_affected": 4
+      }
+    }
+  },
+  "decision": "the register is released as published; the narrowing was measured, not applied",
+  "note": "Measured on persisted artefacts only. No committed result, table or figure was re-derived: the published numbers were produced with the register as released."
+}

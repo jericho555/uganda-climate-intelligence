@@ -1,23 +1,29 @@
 {
-  "as_of_month": "2023-12-01",
+  "as_of_month": "2025-12-01",
+  "record_span": [
+    "2008-01-01",
+    "2025-12-01"
+  ],
   "status_counts": {
-    "Normal": 9,
-    "Watch": 4,
-    "Warning": 2,
-    "Alert": 1
+    "Normal": 10,
+    "Warning": 6,
+    "Alert": 2,
+    "Watch": 1
   },
-  "districts_flagged_declining_3mo": [],
+  "districts_flagged_declining_3mo": [
+    "FortPortal"
+  ],
   "validation_vs_register": {
-    "n_drought_events": 4,
-    "hits": 34,
-    "false_alarms": 837,
+    "n_drought_events": 5,
+    "hits": 42,
+    "false_alarms": 925,
     "misses": 0,
     "hit_rate": 1.0
   },
   "note": "Threshold-based drought early warning using district SPI-6 severity, trajectory, and decline run. Status tiers: Normal (no concern), Watch (mild drought or deteriorating), Warning (moderate+ drought or 3+ month decline), Alert (severe/extreme drought sustained).",
   "limitations": [
-    "District SPI-12 infeasible on 16-year ERA5 window; only SPI-3/SPI-6 computed",
+    "District SPI-12 infeasible on the 18-year ERA5 window; only SPI-3/SPI-6 computed",
     "SPI nowcast is a condition indicator, not a probabilistic forecast",
-    "Validation uses documented drought events; small sample (4 droughts) limits statistical power"
+    "Validation uses documented drought events; small sample (5 droughts) limits statistical power"
   ]
 }

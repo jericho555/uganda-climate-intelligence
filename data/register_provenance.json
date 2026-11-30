@@ -1,0 +1,192 @@
+{
+  "purpose": "Resolvable citations for disaster_register.csv rows that were released without one. The register's source column carries a short publisher-year tag; this file carries the URL, the publication date, the verbatim claim and which register fields the source actually supports, so a reviewer can check each row without re-running the search.",
+  "accessed": "2026-11-29",
+  "coverage": {
+    "resolved_to_url": ["UG-033", "UG-034", "UG-035", "UG-036", "UG-037", "UG-038"],
+    "publisher_year_tag_only": "UG-001..UG-032 carry the tags assigned when the register was compiled (UNMA, OCHA/ReliefWeb, EM-DAT, FAO/GIEWS, FEWS NET, IFRC/ODPPP). They are not re-verified here and no URL is asserted for them."
+  },
+  "convention": "quotes are verbatim from the cited page; 'supports' lists what the source attests, 'index_derived' lists what the register asserts that the source does not.",
+  "events": {
+    "UG-033": {
+      "row": "Flood, 2024-04-25..2024-05-31, Eastern;Central;Western;Northern",
+      "source_tag": "ECHO/IFRC 2024",
+      "records": [
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-floods-dg-echo-ifrc-noaa-cpc-echo-daily-flash-15-may-2024",
+          "publisher": "DG ECHO, ECHO Daily Flash of 15 May 2024 (ReliefWeb)",
+          "published": "2024-05-15",
+          "quote": "Since the end of April, heavy rainfall has been affecting several parts of Uganda, causing floods and leading to casualties and damage. According to the International Federation of Red Cross and Red Crescent Societies (IFRC), as many as 49 people died, 28 are still missing, and 296 others have been injured. In addition, almost 18,500 people have been displaced and 39,185 affected across more than 15 districts of the country."
+        },
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-floods-dref-final-report-mdrug050",
+          "publisher": "IFRC, Uganda Floods DREF Final Report MDRUG050 (appeal opened 24 May 2024)",
+          "published": "2025-08-01",
+          "quote": "UGANDA-ELGON REGION (APRIL - AUGUST 2024). In April 2024, a total of 18,323 people were affected, with thousands of families displaced. A total of 1,129 houses were [damaged]."
+        },
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-key-message-update-crop-production-shortfalls-likely-bimodal-uganda-following-severe-dryness-may-2024",
+          "publisher": "FEWS NET Uganda Key Message Update, May 2024 (ReliefWeb)",
+          "published": "May 2024, posted on ReliefWeb 2024-06-17",
+          "quote": "According to the Uganda Red Cross (URCS), approximately 39,190 people in 14 districts were affected by flooding in May, and the rising levels of Lake Victoria and Kyoga have caused localized displacement. Heavy rains between January and April also caused flooding and land/mudslides around the Elgon and Rwenzori Mountains, displacing 37,866 people according to IOM."
+        },
+        {
+          "url": "https://www.malteser-international.org/en/our-work/africa/uganda/responds-to-floods-and-landslides-disaster.html",
+          "publisher": "Malteser International (undated project page, accessed 2026-11-29)",
+          "published": "n.d.",
+          "quote": "In May 2024, torrential rains triggered catastrophic floods and landslides across Kasese District, Uganda."
+        }
+      ],
+      "supports": {
+        "type": "Flood",
+        "window": "onset 'since the end of April' through May 2024",
+        "regions_documented": "Eastern (Butaleja, Sironko, Mbale, Bulambuli - Elgon), Western (Kasese, Rwenzori), Central (Lake Victoria and Kyoga rise, localized displacement)"
+      },
+      "index_derived": {
+        "regions": ["Northern"],
+        "note": "No retrieved report names a Northern district among the April-May 2024 flood-affected districts; the only 'northern' mention in the ECHO flash is a 48-hour rainfall forecast. Northern contributes 5 of the row's 53 anomaly-days (48 without it), so the event is detected on the indices either way. Kept as configured rather than silently narrowed: every published figure was produced with these labels."
+      }
+    },
+    "UG-034": {
+      "row": "Flood, 2024-09-07..2024-09-15, Western",
+      "source_tag": "ECHO/URCS 2024",
+      "records": [
+        {
+          "url": "https://reliefweb.int/disaster/fl-2024-000075-uga",
+          "publisher": "ReliefWeb disaster page 'Uganda: Floods - May 2024', carrying the ECHO update of 10 Sep 2024",
+          "published": "2024-09-10",
+          "quote": "Heavy rain downpours on 7 September in the western town of Kasese caused severe flooding after River Nyamwamba burst its banks affected residents in Nyamwamba Division of Kasese Town. Uganda Red Cross reports, as of 9 September, two fatalities, 1,469 households affected in 13 villages and more than 120 homes have been damaged or destroyed, leaving hundreds of families without shelter."
+        },
+        {
+          "url": "https://go.ifrc.org/field-reports/17236",
+          "publisher": "IFRC GO, 'Uganda Floods (SOND) Western Region - Kasese District September 2024'",
+          "published": "2024-09-08",
+          "quote": "Close to 1,000 households have been affected, forcing many to vacate their homes and seek shelter with relatives and neighbors."
+        }
+      ],
+      "supports": {
+        "type": "Flood",
+        "window": "7 September 2024 onset, reported through 9-10 September",
+        "regions_documented": "Western (Kasese, Nyamwamba Division)"
+      },
+      "index_derived": {
+        "regions": [],
+        "note": "Row window ends 15 September; the sources report the onset and the 9 September situation, so the tail of the window is the register's own reporting bracket, not a sourced date."
+      }
+    },
+    "UG-035": {
+      "row": "Landslide, 2024-11-27..2024-12-05, Eastern",
+      "source_tag": "ECHO/IFRC 2024",
+      "records": [
+        {
+          "url": "https://reliefweb.int/disaster/fl-2024-000075-uga",
+          "publisher": "ReliefWeb disaster page, carrying ECHO (29 Nov 2024) and IFRC (18 Dec 2024) updates",
+          "published": "2024-11-29",
+          "quote": "Following heavy rains on 27 November, the Bulambuli district in the Mount Elgon subregion has been severely affected by flooding and landslides. ... The International Federation of Red Cross and Red Crescent Societies (IFRC) indicates that 125 people are unaccounted for, and at least 15 people have been killed by landslide. ... At least 22 people have been injured ... Close to 1,000 people have been displaced."
+        },
+        {
+          "url": "https://reliefweb.int/disaster/fl-2024-000075-uga",
+          "publisher": "IFRC update of 18 Dec 2024, same ReliefWeb disaster page",
+          "published": "2024-12-18",
+          "quote": "Following heavy rains of 27th November 2024 across Bulambuli District and the neighboring districts, the flooding was triggered by the overflow of River Simu ... the conditions also led to landslides events in eight villages in Buluganya parish and other areas in Sooti, Sisiyi, and Bulago sub-counties. ... the most significant impact and humanitarian need came from the landslides which caused extensive destruction, displacing thousands of families."
+        },
+        {
+          "url": "https://www.reuters.com/world/africa/landslide-uganda-kills-least-13-people-red-cross-says-2024-11-28/",
+          "publisher": "Reuters",
+          "published": "2024-11-28",
+          "quote": "Fifteen dead, more than 100 missing in east Uganda landslide ... a landslide triggered by heavy rains buried dozens of homes."
+        }
+      ],
+      "supports": {
+        "type": "Landslide (with flooding)",
+        "window": "27 November 2024 onset, aftermath documented to 18 December 2024",
+        "regions_documented": "Eastern (Bulambuli, Mount Elgon subregion)"
+      },
+      "index_derived": {
+        "regions": [],
+        "note": "The dominant hazard is the landslide, which is why the row is typed Landslide although the same rains flooded River Simu."
+      }
+    },
+    "UG-036": {
+      "row": "Drought, 2024-01-01..2024-12-31, Northern",
+      "source_tag": "FEWS NET 2024",
+      "records": [
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-key-message-update-crop-production-shortfalls-likely-bimodal-uganda-following-severe-dryness-may-2024",
+          "publisher": "FEWS NET, Uganda Key Message Update: Crop production shortfalls likely in bimodal Uganda following severe dryness, May 2024 (ReliefWeb)",
+          "published": "May 2024, posted on ReliefWeb 2024-06-17",
+          "quote": "In bimodal Uganda, northwestern areas, representing nearly half of the country, have suffered a meteorological drought characterized by considerably below-average March to May (MAM) rainfall. According to CHIRPS data, the West Nile subregion is worst affected, facing one of the driest MAM seasons on record (since 1981), followed by Lango and Acholi subregions. Extended dry spells and cumulative seasonal precipitation deficits of up to 100 to 200 millimeters (mm) compared to the long-term average (1981-2020) have resulted in moisture stress and the wilting and drying of crops in the worst-affected areas."
+        },
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-key-message-update-crop-production-shortfalls-likely-bimodal-uganda-following-severe-dryness-may-2024",
+          "publisher": "FEWS NET, same update, on the Karamoja half of the sentence",
+          "published": "May 2024, posted on ReliefWeb 2024-06-17",
+          "quote": "As the lean season progresses in Karamoja, seasonal agricultural labor opportunities and the availability of wild vegetables due to the cumulative above-average rainfall are supporting some access to food and income. ... cumulative April to June rainfall is expected to be above average."
+        },
+        {
+          "url": "https://fews.net/east-africa/uganda/food-security-outlook/june-2024",
+          "publisher": "FEWS NET Uganda Food Security Outlook, June 2024",
+          "published": "2024-06-20",
+          "quote": "Multiple consecutive years of below average production in Karamoja due to poor seasonal rains or drought have resulted in limited carryover food."
+        }
+      ],
+      "supports": {
+        "type": "Drought (meteorological), Northern",
+        "window": "March-May 2024 (MAM) in the documented record",
+        "documented_window": {"start": "2024-03-01", "end": "2024-05-31"},
+        "regions_documented": "Northern under this project's panel: West Nile (Arua), Lango (Lira), Acholi (Gulu) are the named dry subregions; Masindi sits between them and the west"
+      },
+      "index_derived": {
+        "window": "The row spans the whole calendar year 2024. The cited record documents a MAM 2024 meteorological drought. On the released ERA5 indices the criterion (min SPEI3 <= -1 or min SPI6 <= -1) is met in BOTH brackets: full year gives min SPEI3 -1.33 / min SPI6 -1.22, the documented March-May window gives min SPEI3 -1.13 (Lira, May 2024) / min SPI6 -0.68. So the corroboration survives a source-aligned narrowing, while the anomaly-day count in the window falls from 74 to 11 and district-months from 48 to 12.",
+        "note": "The same update states Karamoja received ABOVE-average April-June 2024 rain, so any description of this row as a Karamoja drought is not supported by this source; Karamoja districts are outside the 19-district ERA5 panel."
+      }
+    },
+    "UG-037": {
+      "row": "Flood, 2025-03-26..2025-03-28, Central",
+      "source_tag": "ECHO/UNMA 2025",
+      "records": [
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-severe-weather-and-floods-unma-media-echo-daily-flash-27-march-2025",
+          "publisher": "DG ECHO, ECHO Daily Flash of 27 March 2025 (ReliefWeb), citing UNMA and media",
+          "published": "2025-03-27",
+          "quote": "Intense rainfall has been affecting Kampala city area, the capital of Uganda since 26 March, causing floods that have resulted in casualties and damage. According to media, as of 27 March, at least seven people died, including three children, in the Kampala capital, several homes have been destroyed or flooded and roads were closed mainly due to flooding of the Nsobe river."
+        }
+      ],
+      "supports": {
+        "type": "Flood",
+        "window": "onset 26 March 2025, situation as of 27 March 2025",
+        "regions_documented": "Central (Kampala; the flash also forecasts further heavy rain over Kampala and southern Uganda)"
+      },
+      "index_derived": {
+        "regions": [],
+        "note": "The register window ends 28 March; the flash reports 'as of 27 March', so the last day is the register's own bracket."
+      }
+    },
+    "UG-038": {
+      "row": "Flood, 2025-08-17..2025-08-22, Eastern",
+      "source_tag": "ECHO/Oxfam 2025",
+      "records": [
+        {
+          "url": "https://reliefweb.int/report/uganda/uganda-floods-dg-echo-oxfam-district-local-governments-media-echo-daily-flash-22-august-2025",
+          "publisher": "DG ECHO, ECHO Daily Flash of 22 August 2025 (ReliefWeb), citing Oxfam, district local governments and media",
+          "published": "2025-08-22",
+          "quote": "Heavy rainfall on 17-19 August affected Mount Elgon sub-region in Eastern Uganda. Bulambuli, Sironko, Mbale districts and Mbale city were affected by flooding. Namisindwa district was also affected by landslides. Local authorities report over 50 injuries and 5 fatalities with an estimated 15,000 people affected including over 5,000 displaced. 750 houses have been destroyed and over 1,200 damaged."
+        },
+        {
+          "url": "https://www.acaps.org/en/countries/uganda",
+          "publisher": "ACAPS country page (26 August 2025 entry)",
+          "published": "2025-08-26",
+          "quote": "Floods and landslides in Uganda's Mount Elgon subregion have killed five people, injured over 50, and affected 15,000, including over 5,000 [displaced]."
+        }
+      ],
+      "supports": {
+        "type": "Flood (with landslides in Namisindwa)",
+        "window": "17-19 August 2025 rainfall, reported 22 and 26 August 2025",
+        "regions_documented": "Eastern (Bulambuli, Sironko, Mbale district and city, Namisindwa - Mount Elgon sub-region)"
+      },
+      "index_derived": {
+        "regions": [],
+        "note": "Row end 22 August matches the date of the flash that closes the event."
+      }
+    }
+  }
+}

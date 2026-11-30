@@ -1,0 +1,46 @@
+{
+  "mann_kendall_tfpw": {
+    "n_series": 48,
+    "method": "pymannkendall TFPW",
+    "precipitation_sum": {
+      "n": 16,
+      "n_sig_orig": 8,
+      "n_sig_tfpw": 8,
+      "n_warming_sig_orig": 1,
+      "n_warming_sig_tfpw": 1,
+      "median_p_orig": 0.05921857763138061,
+      "median_p_tfpw": 0.05592049352863715
+    },
+    "temperature_2m_max": {
+      "n": 16,
+      "n_sig_orig": 13,
+      "n_sig_tfpw": 14,
+      "n_warming_sig_orig": 13,
+      "n_warming_sig_tfpw": 14,
+      "median_p_orig": 2.0919044274592125e-11,
+      "median_p_tfpw": 5.551115123125783e-16
+    },
+    "et0_fao_evapotranspiration": {
+      "n": 16,
+      "n_sig_orig": 12,
+      "n_sig_tfpw": 13,
+      "n_warming_sig_orig": 12,
+      "n_warming_sig_tfpw": 13,
+      "median_p_orig": 9.1177135574938e-06,
+      "median_p_tfpw": 3.3088518491819485e-07
+    }
+  },
+  "roc_bootstrap": {
+    "n_detectors": 25,
+    "n_roc_ci_excludes_0.5": 10,
+    "max_roc": 0.5576997273436574,
+    "best_detector": "LSTMAE",
+    "best_ci": [
+      0.5497278597650692,
+      0.5666876741987652
+    ],
+    "min_roc": 0.4905018701563103,
+    "below_chance_ci": 1,
+    "n_bootstrap": 800
+  }
+}
