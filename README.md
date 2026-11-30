@@ -339,25 +339,32 @@ licences permit.
 
 The code is public at
 <https://github.com/jericho555/uganda-climate-intelligence> and archived on Zenodo
-at <https://doi.org/10.5281/zenodo.24596921> (record 24596921: resource type
-*software*, open access, 8.8 MB, first version published 2026-11-27). Tags `v1.0.0`
-and `v1.1.0` mark the published versions, and `CITATION.cff` plus `.zenodo.json`
-carry the metadata Zenodo ingests. The concept DOI always resolves to the newest
-published version, which is why the manuscript cites the DOI and not a version
-number.
+at <https://doi.org/10.5281/zenodo.24666736> (record 24666736: `v1.2.0`, resource
+type *software*, open access, 9.4 MB, published 2026-11-30 under the concept DOI
+<https://doi.org/10.5281/zenodo.24595669>). `v1.1.0` was the first version
+published, on 2026-11-27; the local tag `v1.0.0` has no GitHub release and no
+Zenodo record, so it names no version of the deposit. `CITATION.cff` plus
+`.zenodo.json` carry the metadata Zenodo ingests. The manuscript cites the
+*version* DOI of the release whose tree the gate verified, not the concept DOI,
+because a version DOI names the exact archive the reported numbers came from and
+the concept DOI follows whatever is newest.
 
 **Before each submission**, cut a release whose tree is the one the gate verified:
 
 ```bash
 git status --short              # commit the working tree that passed the checks
-git add -A && git commit -m "release: submission bundle v1.2.0"
-git tag -a v1.2.0 -m "<venue> submission bundle"
+git add -A && git commit -m "docs: release metadata vX.Y.Z"
+git tag -a vX.Y.Z -F <release note>
 git push origin main --tags
 ```
 
 then publish the matching GitHub Release. Zenodo drafts a new version from
 `.zenodo.json` and mints a version DOI under the same concept DOI. Update
-`version` and `date-released` in `CITATION.cff` and `.zenodo.json` to match.
+`version` and `date-released` in `CITATION.cff` and `.zenodo.json`, then read the
+minted DOI and the archive size back off the Zenodo record and write both into
+`CITATION.cff`, the availability section and this file: the release tree cannot
+carry the DOI its own release causes, so that one edit necessarily lands after the
+tag.
 
 `manuscript/` is gitignored until publication, so the deposit carries the pipeline,
 its configuration, the committed result tables and the figure generators, but not

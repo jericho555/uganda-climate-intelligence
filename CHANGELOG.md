@@ -443,6 +443,16 @@ recorded at that tag to 367, two new pipeline stages, and the release metadata.
   two DOIs apart and the abstract states what the archive carries. A release
   cannot carry the DOI it causes, so the DOI in these files is the one the
   previous pass read back from Zenodo, which the header now says out loud.
+- **The minted DOI and the real archive size were written back.** Zenodo published
+  `v1.2.0` as record 24666736 under the same concept DOI, and the archived tree is
+  9,425,532 bytes. The article's availability section, the software venue's size
+  field, the CRM checklist, `CITATION.cff` and this file's archive paragraph all
+  carried `24596921` and 8.8 MB, which describe `v1.1.0`. They now name the release
+  whose tree the gate verified. The same pass removed a claim the repository could not
+  support: the availability section told readers that "the release tags `v1.0.0` and
+  `v1.1.0`" record the year first available, and `v1.0.0` is a local tag with no
+  GitHub release and no Zenodo version. It names `v1.1.0` and `v1.2.0`, the two tags
+  that do resolve to published records.
 - **The public tree stayed under a megabyte.** Committing everything at this
   revision would have added 97 MB, because the enriched panel and the layers
   fetched for it are derived or re-downloadable yet were not named in the list

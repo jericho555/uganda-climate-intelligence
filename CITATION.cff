@@ -1,12 +1,12 @@
 # CITATION.cff — read by GitHub's "Cite this repository" and ingested by Zenodo.
 # The DOI below is the version DOI of the newest published Zenodo record for this
-# repository (record 24596921 was v1.1.0: resource type "software", open access). It
-# is not the concept DOI: 10.5281/zenodo.24595669 is the concept DOI, and that one
-# resolves to whatever version is newest. Before each submission, publish a GitHub
-# release so that the archived version matches the manuscript being sent, then update
-# version/date-released here and write the minted version DOI back into the tree
-# (see README, "Citing & archiving"). A release cannot carry the DOI it causes, so
-# the DOI recorded here is the one the previous pass learned from Zenodo.
+# repository (record 24666736 is v1.2.0, published 2026-11-30; record 24596921 was
+# v1.1.0). It is not the concept DOI: 10.5281/zenodo.24595669 is the concept DOI,
+# and that one resolves to whatever version is newest. Before each submission,
+# publish a GitHub release so that the archived version matches the manuscript being
+# sent, then update version/date-released here and write the minted version DOI back
+# into the tree (see README, "Citing & archiving"). A release cannot carry the DOI it
+# causes, so the DOI recorded here is read back from Zenodo after the tag is pushed.
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Uganda Climate Intelligence Framework (UCIF)"
@@ -34,7 +34,7 @@ authors:
     orcid: "https://orcid.org/0009-0004-5620-996X"
     affiliation: "Department of Computer Science, Makerere University, Kampala, Uganda"
 repository-code: "https://github.com/jericho555/uganda-climate-intelligence"
-doi: "10.5281/zenodo.24596921"
+doi: "10.5281/zenodo.24666736"
 license: MIT
 keywords:
   - climate intelligence
