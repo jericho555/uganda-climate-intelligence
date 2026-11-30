@@ -760,7 +760,7 @@
         "max_concurrent_vars": 5
       }
     ],
-    "note": "This is a monitoring/prioritisation NOWCAST. The forward-lead skill equals the measured lag-1 persistence; it is NOT a causal forecast. Predictive skill requires coupling exposure, soil moisture and impact data that a weather-only feature space omits."
+    "note": "This is a monitoring/prioritisation NOWCAST. The forward-lead skill equals the measured lag-1 persistence; it is NOT a causal forecast. Predictive skill needs the geotechnical triggers (slope, lithology, land cover, drainage) that no layer in this pipeline supplies; coupling soil moisture, discharge, district exposure and impact data was scored in the stratified benchmark and did not change this."
   },
   "wb_climate_check": {
     "source_note": "World Bank indicator series retrieved through api.worldbank.org by fetch_wb_climate.py; the Climate Change Knowledge Portal pages themselves return HTTP 403 to this environment, so no value here was read off a portal chart.",
@@ -901,6 +901,8 @@
       "wb_source": null,
       "era5_mean_annual_mm": 1551.8,
       "era5_complete_year_loc_rows": 294,
+      "era5_sites": 19,
+      "era5_sites_full_record": 16,
       "era5_years": [
         2008,
         2025
