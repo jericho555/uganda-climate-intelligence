@@ -97,11 +97,15 @@ def fig_architecture():
     ax.text(x + w + 0.10, (ys[1] + ys[3]) / 2 + 0.02,
             "ground-truth\nre-calibration", fontsize=6.8, color="#b24", rotation=0)
 
-    # the honest gap box (what a weather-only space omits)
+    # the residual gap box: what the coupled layers still do not supply. The
+    # stratified benchmark (RQ1b) already joins soil moisture, discharge, SPI/SPEI,
+    # district exposure, MJO, CAPE/TCWV and radar backscatter, so naming any of
+    # those here would be a claim the repository contradicts.
     gx = 0.755
     _box(ax, gx, ys[4], 0.235, hh*2 + 0.03,
-         "Skill ceiling\n(known gap)",
-         "Predictive event skill needs\ncoupling: soil moisture,\nexposure, geology/land-use,\nimpact data.",
+         "Skill ceiling\n(residual gap)",
+         "Predictive event skill needs\nthe geotechnical triggers the\n"
+         "coupled layers still omit:\nslope, lithology, land cover,\ndrainage, event footprints.",
          "#f2f2f2", ec="#c33")
     _arrow(ax, gx + 0.02, ys[4] + (hh*2+0.03)/2, x + w + 0.002, ys[4] + hh/2, color="#c33")
     _arrow(ax, gx + 0.02, ys[3], x + w + 0.002, ys[3] + hh/2, color="#c33")

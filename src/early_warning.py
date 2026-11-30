@@ -392,8 +392,10 @@ def main():
         latest_nowcast_top8=nowcast,
         note=("This is a monitoring/prioritisation NOWCAST. The forward-lead skill "
               "equals the measured lag-1 persistence; it is NOT a causal forecast. "
-              "Predictive skill requires coupling exposure, soil moisture and impact "
-              "data that a weather-only feature space omits."),
+              "Predictive skill needs the geotechnical triggers (slope, lithology, "
+              "land cover, drainage) that no layer in this pipeline supplies; "
+              "coupling soil moisture, discharge, district exposure and impact data "
+              "was scored in the stratified benchmark and did not change this."),
     )
     (RESULTS / "early_warning_summary.json").write_text(
         json.dumps(summary, indent=2, default=str))
